@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Frobenius Compactness and Exponential Closedness for the Carlitz Exponential"
+type: article
+authors:
+  - family-names: Baker
+    given-names: Dakota Charles
+doi: 10.5281/zenodo.25217038
+version: "1"
+date-released: 2026-12-14
+license: CC-BY-4.0
+repository-code: "https://github.com/SilverAsh7/carlitz-exponential-closedness-lean"

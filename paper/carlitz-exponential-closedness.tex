@@ -1,0 +1,3061 @@
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+%
+%
+%
+\hypersetup{
+  pdftitle={Frobenius Compactness and Exponential Closedness for the Carlitz Exponential (Version 1)},
+  pdfauthor={Dakota Charles Baker},
+  pdfsubject={Version 1, 14 December 2026},
+  hypertexnames=false
+}
+
+%
+%
+\newif\ifdraft
+\draftfalse
+\newcommand{\draftnote}[1]{\ifdraft\par\smallskip\noindent
+  \fcolorbox{red!70!black}{red!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \small\textbf{Draft note.} #1}}\par\smallskip\fi}
+%
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fbar}{\overline{\mathbb{F}}_q}
+\newcommand{\Ci}{\mathbb{C}_\infty}
+\newcommand{\ki}{k_\infty}
+\newcommand{\kbar}{\overline{k}}
+\newcommand{\pit}{\tilde{\pi}}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cM}{\mathscr{M}}
+\newcommand{\Ahat}{\widehat{A}}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Div}{Div}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Trop}{Trop}
+\DeclareMathOperator{\rec}{rec}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\comp}{comp}
+\DeclareMathOperator{\ldim}{ldim}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\divv}{div}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Sym}{Sym}
+\usepackage{mathrsfs}
+
+\title[Frobenius compactness and exponential closedness]{Frobenius
+Compactness and Exponential Closedness for the Carlitz Exponential}
+
+%
+\author{Dakota Charles Baker}
+\email{dcb@dakotacharlesbaker.com}
+\date{Version 1, 14 December 2026}
+
+%
+%
+\subjclass[2020]{Primary 11G09; Secondary 03C60, 11R37, 14G15, 14T90}
+\keywords{Carlitz module, Carlitz exponential, existential closedness,
+Zilber's conjecture, Frobenius, Lang's theorem, class field theory,
+Drinfeld modules, tropical geometry, function fields of positive
+characteristic}
+
+\begin{document}
+
+%
+%
+%
+%
+\begin{abstract}
+Let $\Fq$ be a finite field, $k=\Fq(\theta)$, let $\Ci$ be the completion
+of an algebraic closure of $\Fq((1/\theta))$, and let $e_C$ be the Carlitz
+exponential.  We formulate a compactness principle for equations in which a
+Frobenius power dominates: an algebraic form (a valuative boundary bound
+that makes a projection proper), an analytic form (a finite free
+presentation over a Tate algebra in which the equations are perturbations of
+Frobenius powers), and a profinite form (a bounded loss in a compact dual).
+As a test of the principle we recover, with proofs that use it at the
+decisive step, Lang's theorem on torsors under connected algebraic groups
+over finite fields, the existence theorem of abelian class field theory for
+curves over finite fields without global class field input, Hayes's explicit
+class field theory for $\Fq(T)$, and the Galois action on Drinfeld--Heegner
+points in the maximal-order case.  We then apply it to Zilber's
+existential closedness problem for $(\Ci,e_C)$.  We prove that graph points
+of $e_C$ are Zariski dense on every irreducible variety of critical
+dimension whose input projection is dominant; we prove two tropical
+existence theorems, one under a finite test on recession fans and one for
+tropical complete intersections, together with analytic lifting at
+transverse points; and, assuming the Schanuel-type property of the Carlitz
+exponential conjectured by Denis, we prove strong exponential closedness
+for hypersurfaces over free input curves whose leading output form satisfies
+a transversality condition, for an arbitrary-dimensional class defined by a
+residual shell test, and genericity over $\kbar$ for every free variety of
+critical dimension whose input projection is a curve.  Finally we prove
+that existential closedness for $e_C$ implies its dense form.
+\end{abstract}
+
+\maketitle
+
+\ifdraft
+\begin{center}
+\fcolorbox{red!70!black}{red!8}{\parbox{0.92\linewidth}{\centering
+\textbf{WORKING COPY OF VERSION 1.}\\[2pt]
+\small The posting copy is built without this banner and without the
+draft note below.}}
+\end{center}
+\fi
+
+\draftnote{Review status of Version 1: one quick referee has read
+Theorem~\ref{thm:dense}; narrow spot checks have read Theorem~\ref{thm:FC},
+Sections~\ref{sec:lang} and~\ref{subsec:cft}, and the proof of
+Theorem~\ref{thm:B}.  The other results have not been refereed.}
+
+%
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Setting}
+Let $\Fq$ be a finite field with $q$ elements and characteristic $p$, let
+$A=\Fq[\theta]$, $k=\Fq(\theta)$ and $\ki=\Fq((1/\theta))$, normalize
+$|\theta|=q$, and let $\Ci$ be the completion of an algebraic closure of
+$\ki$.  The Carlitz exponential
+\[
+  e_C(z)=\sum_{h\ge0}\frac{z^{q^h}}{D_h},\qquad
+  D_0=1,\quad D_h=(\theta^{q^h}-\theta)D_{h-1}^{\,q},
+\]
+is an entire $\Fq$-linear function on $\Ci$ with kernel $A\pit$, and
+$e_C(az)=C_a(e_C(z))$ for $a\in A$, where $C_\theta(Y)=\theta Y+Y^q$ is the
+Carlitz module \cite{Car35,Gos96,Tha04}.  %
+The pair $(\Ci,e_C)$ is the function-field counterpart of
+$(\mathbb C,\exp)$.
+
+For $(\mathbb C,\exp)$, Zilber conjectured that the complex exponential field
+is the unique model of size continuum of a quasiminimal theory built from
+Schanuel's conjecture and an \emph{existential closedness} axiom, and he
+constructed the models (pseudo-exponentiation) \cite{Zil05}.  %
+The existential closedness axiom asks that every \emph{free} and
+\emph{rotund} variety of the critical dimension meet the graph of the
+exponential, and its strong form asks for an intersection point generic
+over any prescribed finite set of parameters; see Kirby \cite{Kir10,Kir13}
+and Bays--Kirby \cite{BK18} for the formalism.  %
+Existence results for $\exp$ include those of Brownawell--Masser \cite{BM17},
+Mantova and Zannier \cite{MZ16}, Aslanyan--Kirby--Mantova \cite{AKM23}, and
+the tropical method of Gallinaro \cite{Gal23}, on which part of the present
+work is modelled.  %
+To our knowledge, existential closedness has not previously been studied for
+the Carlitz exponential or for other Drinfeld exponentials.  %
+
+This paper studies the same questions for $(\Ci,e_C)$.  The notions of
+freeness, rotundity and genericity are recalled in
+Section~\ref{sec:prelim}; in them the integers of the classical setting are
+replaced by $A$, acting on inputs by multiplication and on outputs through
+the Carlitz module.
+
+\subsection{Frobenius compactness}
+The common mechanism of the paper is the following.  When a Frobenius power
+dominates an equation, the equation can be presented so that it is a small
+perturbation of independent Frobenius powers, and existence of a solution
+then follows by a compactness argument rather than by construction.  We
+isolate three forms of this in Theorem~\ref{thm:FC}: an algebraic form, in
+which a valuative inequality of the shape $Qh\le ah+b$ with $Q>a+b$ shows
+that no arc can escape to a boundary, so that a projection is proper; an
+analytic form, in which equations that are perturbations of
+$z_1^{Q_1},\dots,z_n^{Q_n}$ in operator norm on a finite free module over a
+Tate algebra define a finite free algebra of the predicted rank; and a
+profinite form, which allows a bounded loss in a compact dual.
+
+The principle is not a blanket implication from Frobenius to existence:
+properness together with a degree advantage of Frobenius does not force a
+fixed point (Example~\ref{ex:F3}), and the existence of a presentation of
+the required kind is the substance of each application.
+
+Before applying the principle to the exponential we test it on four
+classical existence theorems over finite fields and global function fields.
+We recover Lang's theorem \cite{Lan56} (Theorem~\ref{thm:lang}); the
+existence theorem of abelian class field theory for curves over finite
+fields, by Lang covers of generalized Jacobians, without global class field
+input and without the Chebotarev density theorem
+(Theorem~\ref{thm:cft}); Hayes's explicit class field theory for $\Fq(T)$
+\cite{Hay74} (Theorem~\ref{thm:hayes}); and the Galois action on
+Drinfeld--Heegner points in the maximal-order case
+(Theorem~\ref{thm:heegner}).  These theorems are classical
+\cite{Lan56,Ros54,Ser59,Hay74,Dri74}; %
+we give their proofs because each uses one of the three forms of the
+principle at its decisive step.  In the class field theory the compactness
+step is a pole budget for a symmetric transfer into a unipotent group
+(Lemma~\ref{lem:pole}), which handles wild ramification.  Existence by a
+compactness or patching principle has a long history in Galois theory over
+large fields, notably in the work of Fried--V\"olklein and of Pop on
+embedding problems \cite{FV92,Pop96}, which should be compared with the
+present approach.  %
+%
+
+\subsection{Existential closedness}
+The first application uses the analytic form directly.
+
+\begin{introthm}[Theorem~\ref{thm:dominant}]
+\label{ithm:dominant}
+Let $X\subseteq\Ci^{n}\times\Ci^{n}$ be an irreducible algebraic variety of
+dimension $n$ whose projection to the first factor is dominant.  Then the
+points $(z,e_C(z))$, $z\in\Ci^n$, that lie on $X$ are Zariski dense in $X$.
+\end{introthm}
+
+In Section~\ref{sec:trop} we develop the tropical approach.  The
+tropicalization of the graph of $e_C$ is an explicit locally finite
+balanced complex with infinitely many vertical edges of weights
+$q^{h+1}-q^h$ (Proposition~\ref{prop:skeleton}).  We prove that its stable
+intersection with the tropicalization of a variety satisfying the
+coordinate rank inequalities that follow from rotundity is nonzero under a
+finite test on the recession fan (Theorem~\ref{thm:tropA}), and with no
+condition at infinity when the tropical variety is a stable complete
+intersection (Theorem~\ref{thm:tropB}); the second proof rests on a
+colourful intersection theorem for convex piecewise linear functions with
+possibly infinitely many slopes (Theorem~\ref{thm:colourful}).  Transverse
+tropical intersection points lift to actual graph points
+(Proposition~\ref{prop:lift}), so that both theorems give existence in
+general position (Corollary~\ref{cor:weak}).
+
+The strong form needs a transcendence input.  We use the Schanuel-type
+property of $e_C$ conjectured by Denis, in the form stated by Pellarin
+\cite[Conjecture~2.1]{Pel17}: for all $z_1,\dots,z_r\in\Ci$,
+\begin{equation}\label{eq:SP-intro}
+  \trdeg_k k\bigl(z,e_C(z)\bigr)\ \ge\ \dim_k(kz_1+\dots+kz_r).
+  \tag{SP}
+\end{equation}
+This is a conjecture; it is used below only as a stated hypothesis.  For
+Ax--Schanuel-type statements in positive characteristic see Kowalski
+\cite{Kow19,Kow24}.  %
+For an
+irreducible curve $X\subseteq\Ga^n$ we say that $X$ is \emph{free} if
+$a\cdot x$ is nonconstant on $X$ for every nonzero $a\in A^n$.  For
+polynomials $P_1,\dots,P_s$ in $Y=(Y_1,\dots,Y_n)$ with highest
+homogeneous parts $G_1,\dots,G_s$, condition~\eqref{eq:J} of
+Section~\ref{subsec:J} asks that at every common zero $b\neq0$ of the $G_i$
+some $dG_i(b)$ be nonzero on the smallest $\Fq$-rational linear subspace
+containing $b$.  It holds, for example, for a general homogeneous form of
+degree at least $2$ and prime to $p$ (Remark~\ref{rem:J-example}).
+
+\begin{introthm}[Theorem~\ref{thm:B}]
+\label{ithm:B}
+Let $n\ge2$, let $X\subseteq\Ga^n$ be a free irreducible curve over $\Ci$, and
+let $V\subseteq X\times\Ga^n$ be an irreducible variety of dimension $n$,
+dominant over $X$, whose generic equation $P(x,Y)=0$ over $\Ci(X)$ has
+highest $Y$-form satisfying~\eqref{eq:J}.  Then $V$ contains infinitely many
+points $(z,e_C(z))$.  If~\eqref{eq:SP-intro} holds, then for every finitely
+generated field $F_0\subseteq\Ci$ over which $V$ is defined, $V$ contains
+a point $(z,e_C(z))$ that is generic in $V$ over $F_0$.
+\end{introthm}
+
+The proof compares a lower bound $\gg R$ for the number of graph points of
+input norm at most $R$, along a sequence of radii, with an upper bound
+$O(R^{3/4}(1+\log R)^{B})$ for the number of those that are not generic.
+The upper bound rests on an arithmetic estimate that does not use
+\eqref{eq:SP-intro}: a vector of Carlitz combinations
+$y=\sum_j C_{a_{j}}(u_j)$ of a fixed $A$-independent tuple $u$ over a
+finitely generated field cannot satisfy equations with low-complexity
+coefficients and leading forms satisfying~\eqref{eq:J} unless the
+coefficients $a_j$ have small degree (Theorem~\ref{thm:heightA}).  It is
+proved with an auxiliary Galois group attached to a moving Frobenius scale
+(Section~\ref{sec:moving}).  We also prove a higher-dimensional version
+under a residual shell test (Theorem~\ref{thm:C}), and genericity over
+$\kbar$ for every free variety of critical dimension whose input projection
+is a curve, with no condition on the leading form
+(Theorem~\ref{thm:D}).  Genericity over an arbitrary countable field cannot
+be asked for: the equation $e_C(z)=z$ already has only countably many
+solutions (Example~\ref{ex:countable}).
+
+The last result is a formal implication.  Say that $(\Ci,e_C)$ satisfies
+existential closedness if every generic, free and rotund datum over a
+finitely generated field has a graph point on its locus
+(Definition~\ref{def:datum}).
+
+\begin{introthm}[Theorem~\ref{thm:dense}]
+\label{ithm:dense}
+If $(\Ci,e_C)$ satisfies existential closedness, then it satisfies the dense
+form: for every generic, free and rotund datum $(x,y)$ over a finitely
+generated field $K_0$ and every polynomial $f$ over $K_0$ with
+$f(x,y)\ne0$, there is $z$ with $(z,e_C(z))$ on the locus of $(x,y)$ over
+$K_0$ and $f(z,e_C(z))\ne0$.
+\end{introthm}
+
+\subsection{Organization}
+Section~\ref{sec:prelim} fixes conventions.  Section~\ref{sec:FC} proves
+the compactness principle, and Sections~\ref{sec:lang}--\ref{sec:heegner}
+the four calibrations.  Section~\ref{sec:dominant} proves
+Theorem~\ref{ithm:dominant}, Section~\ref{sec:trop} the tropical results,
+Sections~\ref{sec:moving}--\ref{sec:strong} the strong results, and
+Section~\ref{sec:dense} Theorem~\ref{ithm:dense}.
+
+%
+\section{Conventions}
+\label{sec:prelim}
+
+\subsection{Notation}
+Throughout, $q$ is a power of the prime $p$, $A=\Fq[\theta]$,
+$k=\Fq(\theta)$, $\ki=\Fq((1/\theta))$ with $|\theta|=q$, and $\Ci$ is the
+completion of an algebraic closure of $\ki$; we write $\log_q$ for the
+logarithm to base $q$.  We write $e=e_C$.  For $a\in A$ the Carlitz action
+$C_a$ is the $\Fq$-linear polynomial determined by $C_\theta(Y)=\theta Y+Y^q$
+and $C_{ab}=C_a\circ C_b$; it has degree $q^{\deg a}$ and leading
+coefficient the leading coefficient of $a$.  A field is \emph{finitely
+generated} if it is finitely generated over $\Fq$.
+
+We use the following classical facts \cite{Car35,Gos96,Tha04}.  %
+%
+\begin{enumerate}[label=(C\arabic*),leftmargin=*]
+\item\label{C1} $e$ is entire, $\Fq$-linear and surjective onto $\Ci$,
+  $|D_h|=q^{hq^h}$, $e(az)=C_a(e(z))$ for $a\in A$, and $\ker e=\pit A$
+  with $|\pit|=q^{q/(q-1)}$.  The map $\ki/A\to\Ci$,
+  $z\mapsto e(\pit z)$, is a continuous injective homomorphism whose image is
+  the closure of the Carlitz torsion.
+\item\label{C2} The action of $\Gal(k^{\mathrm{sep}}/k)$ on the Carlitz
+  torsion has image $\Ahat^{\times}$, where $\Ahat=\varprojlim A/a$; at
+  level $a\ne0$ the torsion $C[a]$ is free of rank one over $A/a$.  Over a
+  finitely generated extension of $k$ the image is open.
+\end{enumerate}
+
+For a row $a=(a_1,\dots,a_n)\in A^n$, $x\in\Ci^n$ and $y\in\Ci^n$ we write
+$a\cdot x=\sum_j a_jx_j$ and $C_a(y)=\sum_jC_{a_j}(y_j)$; for an $r\times n$
+matrix $M$ over $A$ we write $[M](x,y)=(Mx,C_My)$, where the rows of $C_My$
+are the $C_{a}(y)$ for the rows $a$ of $M$.  Then
+$e(Mz)=C_M(e(z))$ coordinatewise.
+
+\subsection{Freeness, rotundity, genericity}
+\begin{definition}\label{def:free}
+Let $V\subseteq\Ga^n\times\Ga^n$ be an irreducible variety over $\Ci$, with
+coordinates $(x,y)$.
+\begin{enumerate}[label=(\roman*)]
+\item $V$ has \emph{critical dimension} if $\dim V=n$.
+\item $V$ is \emph{free} if for every nonzero $a\in A^n$ neither $a\cdot x$
+  nor $C_a(y)$ is constant on $V$; it is \emph{output-free} if no $C_a(y)$,
+  $a\ne0$, is constant on $V$.
+\item $V$ is \emph{rotund} if $\dim\overline{[M](V)}\ge\rk M$ for every
+  $n\times n$ matrix $M$ over $A$.
+\item A \emph{graph point} of $V$ is a point $(z,e(z))\in V$, where $e$ is
+  applied coordinatewise.
+\item If $V$ is defined over a subfield $F\subseteq\Ci$, a point $P\in V$
+  is \emph{generic in $V$ over $F$} if $\trdeg_FF(P)=\dim V$.
+\end{enumerate}
+\end{definition}
+
+Rotundity implies the coordinate rank inequalities
+$\dim\pr_{(x_i,y_i)_{i\in I}}V\ge|I|$ for $I\subseteq\{1,\dots,n\}$: take
+for $M$ the diagonal projection onto the coordinates in $I$.
+
+The natural genericity requirement is genericity over a finitely generated
+field.  Genericity over an arbitrary countable field cannot hold in general.
+
+\begin{example}\label{ex:countable}
+%
+%
+Let $n=1$ and $V=\{(x,y):y=x\}$.  It is irreducible, of critical dimension,
+free and rotund.  Its graph points are the zeros of $e(z)-z
+=\sum_{h\ge1}z^{q^h}/D_h$, a nonzero entire function, which has finitely many
+zeros on each closed disc; so they form a countable set $S$.  The field
+$F=k(S)$ is countable, every graph point of $V$ is $F$-rational, and none is
+generic in $V$ over $F$.
+\end{example}
+
+\begin{proof}
+For $a\ne0$ the functions $ax$ and $C_a(y)$ are nonconstant on $V$, and
+$[M](V)=\{(ax,C_a(x))\}$ is a curve for $M=(a)$, $a\ne0$.  An entire
+function on $\Ci$ that is not identically zero has finitely many zeros on
+each closed disc by the Newton polygon \cite[Section~5]{BGR84}. %
+A point $(z,z)$ with $z\in F$ has transcendence degree $0<1$ over $F$.
+\end{proof}
+
+\subsection{The transversality condition}
+\label{subsec:J}
+%
+Let $P_1,\dots,P_s$ be polynomials in $Y=(Y_1,\dots,Y_n)$ over a field
+containing $\Fq$, with nonzero highest homogeneous parts $G_1,\dots,G_s$.
+For $b\ne0$ in the algebraic closure, let $L_b$ be the smallest linear
+subspace defined over $\Fq$ that contains $b$.  Consider the condition
+\begin{equation}\label{eq:J}
+G_1(b)=\dots=G_s(b)=0,\ b\ne0\ \Longrightarrow\
+dG_i(b)|_{L_b}\ne0\ \text{for some } i.
+\tag{J}
+\end{equation}
+It implies
+\begin{equation}\label{eq:J-rational}
+\{G_1=\dots=G_s=0\}\cap(\Fq^n\setminus\{0\})=\varnothing,
+\end{equation}
+because for $b\in\Fq^n$ the space $L_b$ is the line through $b$ and Euler's
+identity gives $dG_i(b)(b)=(\deg G_i)\,G_i(b)=0$.  Condition~\eqref{eq:J}
+depends only on the $G_i$; it is preserved by translation of the $P_i$ in
+$Y$, by extension of the field and by raising coefficients to a power of
+$p$.  For fixed degrees its failure is a closed condition on the
+coefficients of the $G_i$, since it is a finite disjunction, over the
+finitely many $\Fq$-rational subspaces $L$, of the existence of a common
+projective zero of the $G_i$ in $L$ at which the restricted differentials
+vanish.
+
+\begin{remark}\label{rem:J-example}
+%
+Let $h\ge2$ with $p\nmid h$.  A general homogeneous form $G$ of degree $h$
+over $\Fbar$ (or over any algebraically closed field containing $\Fq$)
+satisfies~\eqref{eq:J}: for each of the finitely many $\Fq$-rational
+subspaces $L$, the forms whose restriction to $L$ is nonzero with smooth
+projective zero locus form a nonempty open set (the restriction map on forms
+is surjective and $\sum x_i^h$ is smooth since $p\nmid h$), and at a zero $b$
+of such a $G$ the restriction of $dG(b)$ to $L_b$ is nonzero.  Any
+polynomial $G(Y)+\sum_{|\nu|<h}a_\nu Y^\nu$ then satisfies~\eqref{eq:J}.
+\end{remark}
+
+\subsection{The Schanuel property}
+\begin{hypothesis}[SP]\label{hyp:SP}
+%
+For every $r\ge1$ and all $z_1,\dots,z_r\in\Ci$,
+\[
+  \trdeg_kk\bigl(z_1,\dots,z_r,e(z_1),\dots,e(z_r)\bigr)\ \ge\
+  \dim_k(kz_1+\dots+kz_r).
+\]
+\end{hypothesis}
+
+For $k$-linearly independent $z_i$ this is \cite[Conjecture~2.1]{Pel17}; the
+general case reduces to it by passing to a basis of $kz_1+\dots+kz_r$
+contained in $\{z_i\}$, since for $c\in k$ the value $e(cz)$ is algebraic
+over $k(e(z))$ by the Carlitz division equations.  No result of this paper
+uses Hypothesis~\ref{hyp:SP} unless its statement says so.
+
+%
+\section{The compactness principle}
+\label{sec:FC}
+
+\begin{theorem}[Frobenius compactness]
+\label{thm:FC}
+%
+%
+%
+%
+%
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item \textup{(Algebraic form.)}  Let $Y$ be an integral variety over an
+  algebraically closed field of characteristic $p$, let $U$ be an open
+  subvariety of a proper variety $\overline U$, and let $Z\subseteq U\times
+  Y$ be closed.  Suppose that the projection $Z\to Y$ is dominant, and that
+  real numbers $a,b\ge0$ and $Q>a+b$ have the following property: for every
+  discrete valuation ring $R$ and every morphism $\gamma\colon\operatorname{Spec}
+  R\to\overline U\times Y$ that maps the generic point into $Z$ and the
+  closed point into $(\overline U\setminus U)\times Y$ there is, possibly
+  after replacing $R$ by a finite extension, an integer $h\ge1$ with
+  \begin{equation}\label{eq:FCA}
+    Qh\le ah+b .
+  \end{equation}
+  Then $Z\to Y$ is proper and surjective.
+\item \textup{(Analytic form.)}  Let $K$ be a complete non-archimedean field
+  of characteristic $p$, let $R=K\langle z_1,\dots,z_n\rangle$, and let $B$
+  be a finite free commutative $R$-algebra of nonzero rank, with the maximum
+  norm in a fixed $R$-basis.  Let $Q_1,\dots,Q_n$ be powers of $p$
+  \textup{(}$1$ allowed\textup{)} and let $f_1,\dots,f_n\in B$ satisfy
+  \begin{equation}\label{eq:FCB}
+    \|m_{f_i}-z_i^{Q_i}\,I\|<1\qquad(1\le i\le n)
+  \end{equation}
+  as operators on $B$, where $m_f$ is multiplication by $f$.  Then the
+  homomorphism $K\langle w_1,\dots,w_n\rangle\to B$, $w_i\mapsto f_i$, makes
+  $B$ a finite free $K\langle w\rangle$-module of rank
+  $\rk_R(B)\prod_iQ_i$.  In particular every point of the closed unit
+  polydisc has a preimage in the affinoid space of $B$ over the completion
+  of an algebraic closure of $K$.  The same holds after invertible linear
+  changes of the source and target coordinates over the valuation ring and
+  rescaling of the equations by units.
+\item \textup{(Profinite form.)}  Let $H$ be a compact group, and for $i$
+  in an index set $I$ let $D_i$ be a finite abelian group of exponent
+  dividing $p^{n_i}$, with a homomorphism
+  $\psi_i\colon D_i\to\Hom_{\mathrm{cont}}(H,\mathbb Z/p^{n_i})$.  Let
+  $\mathrm{ev}_i\colon H\to D_i^\vee=\Hom(D_i,\mathbb Z/p^{n_i})$ be
+  $\mathrm{ev}_i(h)(d)=\psi_i(d)(h)$.  Suppose $p^b\ker\psi_i=0$ for one
+  $b\ge0$ and all $i$.  Then $\mathrm{ev}_i(H)\supseteq p^bD_i^\vee$ for
+  every $i$.  Moreover, let $\chi_i\in p^bD_i^\vee$ and
+  $S_i=\mathrm{ev}_i^{-1}(\chi_i)$; if for every finite $J\subseteq I$ there
+  is $j\in I$ with $S_j\subseteq\bigcap_{i\in J}S_i$, then
+  $\bigcap_{i\in I}S_i\neq\varnothing$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Let $\overline Z$ be the closure of $Z$ in $\overline U\times Y$.  Since
+$Z$ is closed in $U\times Y$ we have $Z=\overline Z\cap(U\times Y)$, so $Z$
+is open in $\overline Z$.  If $P\in\overline Z\setminus Z$, there is a
+discrete valuation ring $R$ and a morphism $\operatorname{Spec}R\to\overline
+Z$ mapping the generic point into $Z$ and the closed point to $P$
+\cite[II, 7.1.9]{EGA}; %
+its closed point lies in $(\overline U\setminus U)\times Y$.  The
+hypothesis gives $h\ge1$ with $Qh\le ah+b$, so $(Q-a)h\le b<Q-a$, which is
+impossible.  Hence $Z=\overline Z$ is closed in $\overline U\times Y$, and
+$Z\to Y$ is proper because $\overline U$ is.  Its image is closed and, by
+dominance, dense in the irreducible $Y$; so it is $Y$.
+
+(b) The multiplication operators $m_{f_i}$ have norm at most $1$, by
+\eqref{eq:FCB} and $\|z_i^{Q_i}\|=1$, so $c\mapsto c(f)$ is a well-defined
+continuous homomorphism $K\langle w\rangle\to B$.  Let $e_1,\dots,e_d$ be
+the chosen basis of $B$, let $\mathcal I=\{\alpha\in\mathbb Z^n:0\le
+\alpha_i<Q_i\}$, and define
+\[
+  \Phi_f\colon\bigoplus_{\alpha\in\mathcal I,\ 1\le j\le d}K\langle w\rangle
+  \longrightarrow B,\qquad
+  (c_{\alpha j})\longmapsto\sum_{\alpha,j}z^\alpha c_{\alpha j}(f)\,e_j ,
+\]
+with the maximum norm on the source.  For $f_i=z_i^{Q_i}$ the map $\Phi_0$ is
+an isometric bijection: $R=K\langle z\rangle$ is free over
+$K\langle z_1^{Q_1},\dots,z_n^{Q_n}\rangle$ on the monomials $z^\alpha$,
+$\alpha\in\mathcal I$, and the Gauss norm of $\sum_\alpha z^\alpha
+c_\alpha(z^{Q})$ is $\max_\alpha\|c_\alpha\|$ because distinct pairs
+$(\alpha,\beta)$ give distinct monomials $z^{\alpha+Q\beta}$.  Let
+$\epsilon<1$ bound the left side of \eqref{eq:FCB}.  For a monomial $w^\beta$
+the telescoping identity for products of commuting operators of norm at most
+$1$ gives $\|m_{f^\beta}-m_{z^{Q\beta}}\|\le\epsilon$, hence
+$\|m_{c(f)}-m_{c(z^Q)}\|\le\epsilon\|c\|$ for every $c\in K\langle w\rangle$,
+and $\|\Phi_f-\Phi_0\|\le\epsilon$.  Therefore
+$\Phi_0^{-1}\Phi_f=1+\Phi_0^{-1}(\Phi_f-\Phi_0)$ is invertible by the
+Neumann series, and $\Phi_f$ is bijective.  Since
+$\Phi_f(w_ic)=f_i\Phi_f(c)$, $\Phi_f$ is an isomorphism of
+$K\langle w\rangle$-modules, which proves the rank formula.  For $c$ in the
+closed unit polydisc over a finite extension $K'$ of $K$, the fibre
+$B\otimes_{K\langle w\rangle}K'$ is a nonzero finite-dimensional
+$K'$-algebra, so it has a maximal ideal with residue field finite over
+$K'$, which embeds in the completion of an algebraic closure.  For the last
+sentence, apply what was proved in the new coordinates: an invertible
+linear change of coordinates over the valuation ring is an isometric
+automorphism of the Tate algebra, and multiplying $f_i$ by a unit $u$ of
+norm one changes $w_i\mapsto f_i$ by the automorphism $w_i\mapsto uw_i$.
+
+(c) The map $\mathrm{ev}_i$ is a continuous homomorphism, since each
+$\psi_i(d)$ is one.  Its image $I_i$ is a subgroup of $D_i^\vee$ whose
+annihilator in $D_i$ is $\ker\psi_i$.  By duality of finite abelian groups
+of exponent dividing $p^{n_i}$, $I_i=(\ker\psi_i)^{\perp}$.  An element
+$p^b\chi$ of $p^bD_i^\vee$ satisfies $(p^b\chi)(d)=\chi(p^bd)=0$ for
+$d\in\ker\psi_i$, so $p^bD_i^\vee\subseteq I_i$.  The sets $S_i$ are closed
+in $H$ and nonempty by what was just shown.  Given a finite $J$, choose $j$
+as in the hypothesis; then $\bigcap_{i\in J}S_i\supseteq S_j\ne\varnothing$.
+The family $(S_i)$ therefore has the finite intersection property, and
+compactness of $H$ gives a common point.
+\end{proof}
+
+When $b=0$ and the $D_i^\vee$ form an inverse system over a directed set
+with $\mathrm{ev}_i$ compatible with the transition maps, the hypothesis
+of~(c) holds for every compatible family $(\chi_i)$, and~(c) says that $H$
+maps onto $\varprojlim_iD_i^\vee$.
+
+The certificate in~(a) is indispensable: properness and a degree advantage
+of Frobenius do not by themselves produce a fixed point.
+
+\begin{example}\label{ex:F3}
+%
+%
+Let $X$ be the smooth projective curve over $\mathbb F_3$ with affine model
+$Y^2=-1-(X^3-X)^2$.  Then $X(\mathbb F_3)=\varnothing$.  Hence the graph of
+the $3$-power Frobenius endomorphism $F$ of $X$, of degree $3$, does not meet
+the diagonal, although $X$ is proper.
+\end{example}
+
+\begin{proof}
+Over $\mathbb F_9$, $(X^3-X)^2=-1$ means $X^3-X=\pm i$ with $i^2=-1$; the
+polynomials $X^3-X\mp i$ are separable (their derivative is $-1$) and
+coprime, so the right side is squarefree of degree $6$, and $X$ is smooth of
+genus $2$ with two points at infinity, which are rational exactly when the
+leading coefficient $-1$ is a square in $\mathbb F_3$.  It is not.  For
+$X\in\mathbb F_3$ we have $X^3=X$, so $Y^2=-1$, which has no solution in
+$\mathbb F_3$.  A fixed point of $F$ is an $\mathbb F_3$-rational point.
+\end{proof}
+
+%
+\section{Lang's theorem}
+\label{sec:lang}
+%
+%
+
+\begin{theorem}[Lang \cite{Lan56}]\label{thm:lang}
+Let $G$ be a smooth connected algebraic group over $\Fq$ and $F$ its
+$q$-power Frobenius endomorphism.  The Lang map $L\colon G\to G$,
+$L(x)=x^{-1}F(x)$, is finite, \'etale and surjective.  Consequently every
+$G$-torsor over $\Fq$ has an $\Fq$-rational point.
+\end{theorem}
+
+We use three standard inputs, none of which contains Lang's theorem:
+(i) the Chevalley--Rosenlicht structure theorem: over the perfect field
+$\Fq$, $G$ has a connected normal affine subgroup $H$, defined over $\Fq$,
+with $G/H$ an abelian variety \cite{Che60,Ros56,Con02}; %
+(ii) an affine algebraic group over $\Fq$ has a faithful finite-dimensional
+representation over $\Fq$; (iii) associated bundles $\overline H\times^HG$
+exist by fppf descent along $G\to H\backslash G$, using an $H$-linearized
+ample line bundle on $\overline H$; no section and no rational point of a
+torsor is used.
+
+\begin{proof}
+\emph{The compactification.}  We construct a proper variety $\overline G$
+over $\Fq$ containing $G$ as a dense open subvariety and carrying a right
+action of $G$ extending right multiplication.  If $G$ is affine, embed it in
+$\GL(V)$ by a faithful representation over $\Fq$ and let $\overline G$ be
+its closure in $\mathbb P(\End(V)\oplus\Fq)$; right multiplication on
+$\End(V)$ extends the action.  Since $\GL(V)$ is open in this projective
+space and $G$ is closed in $\GL(V)$, we have $\overline G\cap\GL(V)=G$.  In
+general, compactify the affine subgroup $H$ of~(i) in this way, with its
+two-sided action, and put $\overline G=\overline H\times^HG$, where $H$ acts
+on $\overline H\times G$ by $h\cdot(x,g)=(xh^{-1},hg)$; the right action of
+$G$ is $(x,g)\cdot g'=(x,gg')$.  It is proper over the abelian variety
+$H\backslash G$ with fibre $\overline H$, hence proper.  Everything is
+defined over $\Fq$.  Let $\cI$ be the ideal sheaf of the reduced boundary
+$\partial=\overline G\setminus G$.
+
+\emph{Invariance of the boundary ideal.}  The automorphism
+$\psi(x,g)=(xg,g)$ of $\overline G\times G$ maps the reduced closed
+subscheme $\partial\times G$ to itself, because the action preserves $G$
+and hence $\partial$.  The subscheme $\partial\times G$ is reduced since
+$G$ is smooth over a perfect field, so its ideal is the pull-back of $\cI$
+under either projection, and $a^*\cI=\mathrm{pr}_1^*\cI$ for the action
+morphism $a$.  Consequently, for a discrete valuation ring $R$, a morphism
+$x\colon\operatorname{Spec}R\to\overline G$ and $b\in G(R)$, the arcs $x$ and
+$xb$ satisfy $v((xb)^*\cI)=v(x^*\cI)$, where $v$ is the valuation of $R$ and
+$v(x^*\cI)$ is the least valuation of a local generator.
+
+\emph{Frobenius multiplies the boundary order by $q$.}  Since $\overline G$
+and $\partial$ are defined over $\Fq$, the ideal $\cI$ is generated locally
+by functions defined over $\Fq$, and the $q$-power Frobenius $F$ of
+$\overline G$, which extends that of $G$, satisfies $F^*\cI=\cI^{[q]}$.
+Hence $v(F(x)^*\cI)=q\,v(x^*\cI)$.
+
+\emph{Application of Theorem~\ref{thm:FC}(a).}  Work over $\Fbar$.  Let
+$U=G$, $\overline U=\overline G$, $Y=G$ and
+$Z=\{(x,b)\in G\times G:F(x)=xb\}$, which is closed in $U\times Y$; the
+projection $Z\to Y$ is $x\mapsto L(x)$ read through the isomorphism
+$Z\cong G$, $(x,b)\mapsto x$.  The variety $G$ is smooth and connected,
+hence irreducible.  The differential of $F$ vanishes, so $dL$ is an
+isomorphism at every point; thus $L$ is \'etale, hence open, and its image
+is dense.  Let $\gamma=(x,b)\colon\operatorname{Spec}R\to\overline G\times G$
+map the generic point into $Z$ and the closed point into
+$\partial\times G$, and put $h=v(x^*\cI)$, a positive integer.  Since
+$\overline G$ is separated, $F(x)=xb$ as arcs, so
+$qh=v(F(x)^*\cI)=v((xb)^*\cI)=h$.  This is~\eqref{eq:FCA} with $Q=q$,
+$a=1$, $b=0$, and $Q>a+b$.  By Theorem~\ref{thm:FC}(a), $L$ is proper and
+surjective; being proper and quasi-finite it is finite, and it is \'etale.
+
+\emph{Torsors.}  Let $P$ be a right $G$-torsor over $\Fq$, choose
+$z\in P(\Fbar)$ and write $F(z)=zg$ with $g\in G(\Fbar)$.  Choose $y$ with
+$L(y)=g$ and put $x=y^{-1}$; then $xF(x)^{-1}=y^{-1}F(y)=g$, so
+$F(zx)=zgF(x)=zx$, and $zx\in P(\Fq)$.
+\end{proof}
+
+The compactification is used only for properness, and no torsor is
+trivialized over $\Fq$ before the last step.  The classical proofs proceed
+instead by comparing dense orbits \cite{Lan56,Ste68}. %
+
+%
+\section{Abelian extensions of function fields}
+\label{sec:cft}
+
+\subsection{A pole budget for transfers}
+\begin{lemma}[Unipotent pole budget]\label{lem:pole}
+%
+Let $C_0$ be a smooth projective curve over an algebraically closed field
+$\kappa$, $U\subseteq C_0$ a nonempty open subset, and $f\colon U\to J$ a
+morphism to a connected commutative affine algebraic group.  Fix a faithful
+representation of $J$ and a decomposition into simultaneous generalized
+weight blocks, in each of which an element $j$ acts as $\chi_\beta(j)\,
+u_\beta(j)$ with $\chi_\beta$ a character and $u_\beta(j)$ upper
+unitriangular; let $l$ be the largest block size.  Suppose that at each
+$x\in C_0\setminus U$ every entry of every $u_\beta\circ f$ has pole order at
+most $b_x$.  If $g\in\kappa(C_0)$ is nonconstant and
+\begin{equation}\label{eq:pole}
+  \ord_x(g-1)>(l-1)\,b_x\qquad(x\in C_0\setminus U),
+\end{equation}
+then the transfer $N(t)=\prod_{P\in g^{-1}(t)}f(P)^{m_P(t)}$, with
+scheme-theoretic multiplicities $m_P(t)$, is constant on
+$\mathbb P^1\setminus\{1\}$, and
+\begin{equation}\label{eq:transfer}
+  \prod_{P\in U}f(P)^{\ord_P(g)}=1
+\end{equation}
+in the group law of $J$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:pole}, $g(x)=1$ for every $x\notin U$, so the fibres of $g$
+over $\mathbb P^1\setminus\{1\}$ lie in $U$.  Composing the fibre map
+$\mathbb P^1\setminus\{1\}\to\Sym^d(U)$, $d=\deg g$, with the morphism
+$\Sym^d(U)\to J$ induced by $f$ (which exists since $J$ is commutative)
+shows that $N$ is a morphism; it needs no separability of $g$.  Each
+$\chi_\beta\circ N$ is an invertible regular function on
+$\mathbb P^1\setminus\{1\}\cong\mathbb A^1$, hence constant.  Fix a block
+$\beta$ and consider the entries of $u_\beta(N(t))=\prod_P
+u_\beta(f(P))^{m_P(t)}$ near $t=1$.  Let $v$ be a valuation on an
+algebraically closed field containing $\kappa(t)$, with $v(t-1)=1$.  A point
+$P_t$ of the generic fibre that specializes to a missing point $x$ has
+local parameter of valuation $1/\ord_x(g-1)$, so every entry of
+$u_\beta(f(P_t))$ has valuation at least $-b_x/\ord_x(g-1)$; a point that
+specializes into $U$ gives integral entries.  An entry of a product of upper
+unitriangular $l\times l$ matrices is a sum of products of at most $l-1$
+strictly upper-triangular entries, because each such entry is a strict step
+in the chain of indices.  Hence each entry of $u_\beta(N(t))$ has valuation
+greater than $-1$ by~\eqref{eq:pole}.  The entry is a rational function of
+$t$, so its valuation is its order at $t=1$, an integer; it is therefore
+regular at $t=1$.  Thus $N$ extends to a morphism $\mathbb P^1\to J$, which is
+constant because $J$ is affine.  Comparing $N(0)$ and $N(\infty)$
+gives~\eqref{eq:transfer}.
+\end{proof}
+
+The budget involves the length $l-1$ of a unitriangular chain, not the
+number of points in a fibre.
+
+\subsection{Existence of class fields}
+\label{subsec:cft}
+Let $C_0$ be a smooth projective geometrically connected curve over $\Fq$
+and $K_0=\Fq(C_0)$.  For an effective divisor $D$ with support $|D|$, put
+$U_D=C_0\setminus|D|$ and let $P_D$ be the group of divisors $\divv(g)$ of
+functions $g\in K_0^\times$ with $g\equiv1\bmod D$, that is,
+$\ord_x(g-1)\ge\ord_x(D)$ for $x\in|D|$.  For a finite abelian extension
+$L/K_0$ unramified over an open set $U$, $\mathrm{Frob}_L\colon\Div(U)\to
+\Gal(L/K_0)$ denotes the Frobenius map.
+
+\begin{proposition}\label{prop:modulus}
+%
+Let $L/K_0$ be a finite abelian extension with group $A_0$.  There is an
+effective divisor $D$ such that $L/K_0$ is unramified over $U_D$ and
+$\mathrm{Frob}_L$ vanishes on $P_D$.
+\end{proposition}
+
+\begin{proof}
+Let $H$ be the algebraic group of units of the group algebra
+$\Fq[A_0]$, $H(R)=(R\otimes\Fq[A_0])^\times$.  It is smooth, commutative and
+affine, and connected: over $\Fbar$ the algebra is a product of local
+Artin algebras, whose unit groups are products of a torus and a group of
+principal units isomorphic as a variety to an affine space.  The constant
+group $A_0$ embeds in $H(\Fq)$, and $J=H/A_0$; the quotient map $H\to J$ is
+finite \'etale, also when $p$ divides $|A_0|$, because $A_0$ is constant.
+
+The extension $L$ is an $A_0$-torsor over $K_0$.  Its push-out to $H$ is
+trivial, since $H^1(K_0,H)$ is the Picard group of the Artin ring
+$K_0\otimes\Fq[A_0]$, which is zero.  By the exact sequence $J(K_0)\to
+H^1(K_0,A_0)\to H^1(K_0,H)$, the torsor is the fibre of $H\to J$ over a point
+of $J(K_0)$; spreading out, there are a nonempty open $U$ and a morphism
+$f\colon U\to J$ such that over $U$ the cover is the pull-back of $H\to J$.
+
+Define $\partial\colon J(\Fq)\to A_0$ by $\partial(j)=h^{-1}F(h)$ for any
+$h\in H(\Fbar)$ over $j$.  It is well defined, because $h^{-1}F(h)$ lies over
+$j^{-1}F(j)=1$ and changing $h$ by $a\in A_0=A_0(\Fq)$ does not change it; it
+is a homomorphism since $H$ is commutative; and it is surjective by
+Theorem~\ref{thm:lang} for $H$.  For a closed point $P\in U$ of degree $d$,
+a geometric point $\bar P$ over it and $h$ over $f(\bar P)$, the Frobenius
+element is $h^{-1}F^d(h)$, and
+\begin{equation}\label{eq:frob-lang}
+  \mathrm{Frob}_L(P)=\partial\Bigl(\prod_{i=0}^{d-1}F^i\bigl(f(\bar P)\bigr)\Bigr),
+\end{equation}
+because the lift $\prod_iF^i(h)$ of the product telescopes to
+$h^{-1}F^d(h)$.
+
+Apply Lemma~\ref{lem:pole} over $\Fbar$ and choose $D$ with
+$|D|=C_0\setminus U$ and $\ord_x(D)>(l-1)b_{\bar x}$ for every geometric
+point $\bar x$ over $x$.  Let $g\equiv1\bmod D$.  If $g$ is constant then
+$g=1$.  Otherwise, grouping the geometric points of $U$ by closed points and
+using $f(F^i\bar P)=F^if(\bar P)$, \eqref{eq:transfer} says that
+$\prod_P\bigl(\prod_{i<\deg P}F^if(\bar P)\bigr)^{\ord_P(g)}=1$ in $J(\Fq)$.
+Applying $\partial$ and~\eqref{eq:frob-lang} gives
+$\mathrm{Frob}_L(\divv g)=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+%
+A finite Galois extension $M$ of a global function field $K$ with constant
+field $\Fq$, in which all but finitely many places of $K$ split completely,
+is trivial.
+\end{lemma}
+
+\begin{proof}
+We use Weil's theorem: a smooth projective geometrically connected curve
+over $\Fq$ has $q^m+O(q^{m/2})$ points over $\mathbb F_{q^m}$
+\cite{Wei48}; %
+in particular it has closed points of every sufficiently large degree.  Let
+$\mathbb F_{q^r}$ be the constant field of $M$.  A place of degree $d$ splits
+completely in the constant extension of degree $r$ only if $r\mid d$; places
+of large degree prime to $r$ exist, so $r=1$.  Then $M$ is the function field
+of a smooth projective geometrically connected curve $X'$ with a cover
+$X'\to X$ of degree $n=[M:K]$.  A closed point of $X$ of degree $e\mid m$
+that splits completely contributes $e$ points to $X(\mathbb F_{q^m})$ and
+$ne$ points to $X'(\mathbb F_{q^m})$; the finitely many exceptional closed
+points contribute $O(1)$.  Hence $\#X'(\mathbb F_{q^m})=n\,\#X(\mathbb
+F_{q^m})+O(1)$, and Weil's theorem for $X$ and $X'$ gives $n=1$.
+\end{proof}
+
+We use the generalized Jacobians of Rosenlicht and Serre
+\cite{Ros54,Ser59}: %
+for an effective divisor $D$ on $C_0$, the generalized Jacobian $J_D$ is a
+smooth connected commutative algebraic group over $\Fq$, and $J_D(\Fq)$ is
+the group of degree-zero divisors on $U_D$ modulo $P_D$.  (This
+identification uses $\mathrm{Br}(\Fq)=0$, or a rational divisor of degree
+one; it uses no class field theory.)  By Weil's theorem there are closed
+points of $U_D$ of coprime degrees, hence a divisor $D_0\in\Div(U_D)$ of
+degree one.  Let $a_D\colon U_D\to J_D$, $P\mapsto[P-D_0]$, be the Abel map.
+
+\begin{theorem}\label{thm:cft}
+%
+%
+%
+%
+%
+%
+Let $D$ be an effective divisor on $C_0$ and $m\ge1$.  Let $M_{D,m}$ be the
+cover of $U_D$ obtained by pulling back the Lang isogeny $J_D\to J_D$,
+$x\mapsto F(x)-x$, along $a_D$ and composing with the constant extension of
+degree $m$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $M_{D,m}$ is connected, Galois over $K_0$ with group
+  $J_D(\Fq)\times\mathbb Z/m$, unramified over $U_D$, and
+  $\mathrm{Frob}(P)=([P-\deg(P)D_0],\ \deg P\bmod m)$ for closed points
+  $P\in U_D$.
+\item Every finite abelian extension of $K_0$ is contained in $M_{D,m}$ for
+  some $D$ and $m$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) By Theorem~\ref{thm:lang} the Lang isogeny is finite \'etale and
+surjective, with kernel $J_D(\Fq)$ acting by translation, so its pull-back is
+a $J_D(\Fq)$-torsor over $U_D$.  For a closed point $P$ of degree $d$ and $x$
+over $a_D(\bar P)$, $F^d(x)-x=\sum_{i<d}F^i(a_D(\bar P))=[P-dD_0]$, since
+$D_0$ is rational.  The map $\Div(U_D)\to J_D(\Fq)\times\mathbb Z/m$,
+$E\mapsto([E-\deg(E)D_0],\deg E\bmod m)$, is onto: degree-zero divisors give
+$J_D(\Fq)$ and $D_0$ gives $(0,1)$.  The stabilizer of a connected component
+of the torsor contains every Frobenius element, so it is the whole group,
+and the torsor is connected.
+
+(b) Let $L$ have group $A_0$ and take $D$ as in
+Proposition~\ref{prop:modulus}.  The map $\Div(U_D)\to J_D(\Fq)\times\mathbb
+Z$, $E\mapsto([E-\deg(E)D_0],\deg E)$, is onto with kernel $P_D$, so
+$\mathrm{Frob}_L$ induces a homomorphism $J_D(\Fq)\times\mathbb Z\to A_0$;
+let $m$ be the order of the image of $(0,1)$.  Then
+$\mathrm{Frob}_L=\varphi\circ\mathrm{Frob}_{M}$ on $\Div(U_D)$ for
+$M=M_{D,m}$ and a homomorphism $\varphi\colon\Gal(M/K_0)\to A_0$.  The
+subgroup of $A_0$ generated by Frobenius elements fixes a subextension of
+$L$ in which almost all places split completely, so by
+Lemma~\ref{lem:split} it is $A_0$, and $\varphi$ is onto.  Let $M'$ be the
+fixed field of $\ker\varphi$, with group identified with $A_0$ by $\varphi$.
+In the compositum $LM'$, with group $\Gamma\subseteq A_0\times A_0$, every
+Frobenius element over $U_D$ lies in the diagonal $\Delta$; the fixed field
+of $\Gamma\cap\Delta$ is split at almost all places, so
+$\Gamma\subseteq\Delta$ by Lemma~\ref{lem:split}, and $L=LM'=M'\subseteq M$.
+\end{proof}
+
+This is the geometric class field theory of Lang, Rosenlicht and Serre
+\cite{Lan56,Ros54,Ser59}; %
+the proof above uses Theorem~\ref{thm:lang} and Lemma~\ref{lem:pole} at
+the decisive steps and no global class field theory.  Lemma~\ref{lem:pole}
+replaces Rosenlicht's modulus theorem.
+
+\subsection{Explicit class fields over the rational function field}
+\label{subsec:hayes}
+Let $K_0=\Fq(T)$ and $A_T=\Fq[T]$, and let $C$ denote the Carlitz module
+for $A_T$, $C_T=T+\tau$ with $\tau c=c^q\tau$.  Put $S=T^{-1}$, let
+$C^{(S)}$ be the Carlitz module for $\Fq[S]$, and let $K_m^+$ be the fixed
+field of the scalars $\Fq^\times\subseteq(\Fq[S]/S^m)^\times$ in
+$K_0(C^{(S)}[S^m])$.
+
+\begin{theorem}[Hayes \cite{Hay74}]\label{thm:hayes}
+%
+%
+%
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For monic $a\in A_T$ of positive degree, $C[a]\cong A_T/a$ as
+  $A_T$-modules, $\Gal(K_0(C[a])/K_0)\cong(A_T/a)^\times$, and the Frobenius
+  at a monic irreducible $P\nmid a$ acts on $C[a]$ as $C_P$.
+\item $K_0^{\mathrm{ab}}=\Fbar\cdot\bigcup_{a}K_0(C[a])\cdot
+  \bigcup_{m\ge1}K_m^+$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: torsion as a Lang solution.}  Let $a$ be monic of degree
+$d>0$, $R_a=\Fq[t]/a(t)$ and $H_a=R_a^\times$ as an algebraic group over
+$\Fq$; it is smooth and connected.  The element $t-T$ is a unit of
+$R_a\otimes A_T[1/a]$, since its norm is $\pm a(T)$.  By
+Theorem~\ref{thm:lang} there is $\lambda\in H_a(K_0^{\mathrm{sep}})$ with
+\begin{equation}\label{eq:lang-hayes}
+  F(\lambda)=(t-T)\lambda,
+\end{equation}
+where $F$ raises coefficients to the $q$-th power and fixes $t$.  Let
+$\ell\colon R_a\to\Fq$ be the coefficient of $t^{d-1}$ in the standard
+representative, extended linearly; the pairing $(u,v)\mapsto\ell(uv)$ is
+perfect.  For $u\in R_a$ put $z_u=\ell(u\lambda)$.  By
+\eqref{eq:lang-hayes}, $z_u^q=\ell(uF(\lambda))=z_{tu}-Tz_u$, that is,
+$z_{tu}=C_T(z_u)$.  So $u\mapsto z_u$ is an $A_T$-linear map $R_a\to C[a]$,
+with $t$ acting as $T$.  If $z_u=0$ then $\ell(vu\lambda)=0$ for all $v$, so
+$u\lambda=0$ and $u=0$.  Comparing cardinalities, $R_a\cong C[a]$, and
+$K_0(C[a])=K_0(\lambda)$.
+
+\emph{Step 2: Frobenius.}  The solutions of~\eqref{eq:lang-hayes} form a
+torsor under $H_a(\Fq)=R_a^\times$, finite \'etale over
+$\operatorname{Spec}A_T[1/a]$.  So $K_0(C[a])$ is unramified at every monic
+irreducible $P\nmid a$, and $\mathrm{Frob}_P(\lambda)=\lambda c$ for some
+$c\in R_a^\times$.  Reducing at a place over $P$ (of degree $e$), the
+Frobenius acts as $F^e$, and $F^e(\lambda)=\prod_{i<e}(t-T^{q^i})\lambda
+\equiv P(t)\lambda$.  Hence $c=P\bmod a$ and $\mathrm{Frob}_P(z_u)=z_{Pu}=
+C_P(z_u)$.  Every class of $(A_T/a)^\times$ has a monic representative prime
+to $a$ (add a large multiple of $a$), whose prime factors give Frobenius
+elements generating $(A_T/a)^\times$; with the injection
+$\Gal(K_0(C[a])/K_0)\hookrightarrow\mathrm{Aut}_{A_T}(C[a])=(A_T/a)^\times$
+this proves~(a).
+
+\emph{Step 3: the place at infinity.}  Applying (a) to $C^{(S)}$ and $S^m$,
+the group of $K_0(C^{(S)}[S^m])$ is $(\Fq[S]/S^m)^\times$, and the
+Frobenius at a monic irreducible $P(T)\ne T$ of degree $e$, which
+corresponds to the prime of $\Fq[S]$ generated by $S^eP(1/S)$, is the class
+of $S^eP(1/S)$ modulo scalars.  Thus $\Gal(K_m^+/K_0)$ is a quotient of
+$(\Fq[S]/S^m)^\times/\Fq^\times\cong1+S\Fq[S]\bmod S^m$, and the Frobenius
+at $P$ is the class of $S^eP(1/S)$.
+
+\emph{Step 4: exhaustion.}  Let $L/K_0$ be finite abelian.  By
+Proposition~\ref{prop:modulus}, after enlarging the modulus, which
+preserves its conclusion, there are a monic $a$ divisible by $T$ and an
+$m\ge1$ such that, with $U=\operatorname{Spec}A_T[1/a]$, the map
+$\mathrm{Frob}_L$ on $\Div(U)$ kills $\divv(g)$ whenever $g\equiv1\bmod a$
+and $\ord_\infty(g-1)\ge m$.  Let $M=\mathbb F_{q^{m'}}K_0(C[a])K_m^+$, with
+$m'$ a multiple of the order of $\mathrm{Frob}_L(D_0)$ for a fixed degree-one
+$D_0\in\Div(U)$ and of the exponents of $(A_T/a)^\times$ and of
+$(\Fq[S]/S^m)^\times/\Fq^\times$.  The extension $M$ is abelian and
+unramified over $U$, and for $E=\sum n_PP\in\Div(U)$ with $f_E=\prod
+P^{n_P}$ and $d=\deg E$ its Frobenius is
+\begin{equation}\label{eq:symbols}
+  \bigl(d\bmod m',\ f_E\bmod a,\ S^df_E(1/S)\bmod (S^m,\Fq^\times)\bigr).
+\end{equation}
+Let $E$ have trivial symbol~\eqref{eq:symbols}; then $d=m'r$.  The divisor
+$E'=E-m'rD_0$ has degree zero and trivial symbol, because $m'$ kills the
+two finite groups.  Its function $f_{E'}$ satisfies $\divv(f_{E'})=E'$,
+$f_{E'}\equiv1\bmod a$, and $f_{E'}(1/S)\equiv c\bmod S^m$ with $c$ a
+scalar; since every $S^{\deg P}P(1/S)$ has constant term $1$ and
+$\deg E'=0$, $c=1$.  So $\mathrm{Frob}_L(E')=1$, and $\mathrm{Frob}_L(E)=
+\mathrm{Frob}_L(D_0)^{m'r}=1$.  Hence $\mathrm{Frob}_L$ factors through
+$\mathrm{Frob}_M$, which is onto $\Gal(M/K_0)$ by Lemma~\ref{lem:split}, and
+the argument at the end of the proof of Theorem~\ref{thm:cft}(b) gives
+$L\subseteq M$.  The reverse inclusion in~(b) is clear.
+\end{proof}
+
+%
+\section{Drinfeld--Heegner points}
+\label{sec:heegner}
+%
+%
+%
+%
+%
+%
+
+Let $k_0=\Fq(T)$, $A_T=\Fq[T]$, and let $L/k_0$ be a separable quadratic
+extension with constant field $\Fq$ and a single place $\infty_L$ over
+$\infty$.  Let $\cO$ be the integral closure of $A_T$ in $L$, fix an
+embedding of $L$ in the field $\Ci$ of $k_0$ at $\infty$, and let $\delta(c)$
+denote the $\tau$-degree of the endomorphism attached to $c\in\cO$.  We use
+Drinfeld's uniformization \cite{Dri74,Gos96}: %
+rank-two Drinfeld $A_T$-modules over $\Ci$ correspond, up to isomorphism, to
+homothety classes of discrete rank-two $A_T$-lattices; endomorphisms are the
+multipliers of the lattice; and an inclusion $\Lambda\subseteq\Lambda'$ of
+finite index gives an isogeny with kernel $\Lambda'/\Lambda$.  Isomorphism
+classes of rank-two Drinfeld modules over an algebraically closed field are
+classified by $j=g^{q+1}/\Delta$ for $\phi_T=T+g\tau+\Delta\tau^2$.
+
+For a fractional $\cO$-ideal $I$, embedded in $\Ci$, let $\phi_I$ be the
+Drinfeld module with lattice $I$.
+
+\begin{theorem}\label{thm:heegner}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\End(\phi_I)=\cO$, and $\phi_I\cong\phi_J$ if and only if
+  $[I]=[J]$ in $\Pic(\cO)$.  The set $\mathcal P$ of isomorphism classes
+  $[\phi_I]$ is finite and is a principal homogeneous space under
+  $\Pic(\cO)$, with $[\mathfrak a]\cdot[\phi_I]=[\phi_{\mathfrak a^{-1}I}]$.
+\item The $j$-invariants of the members of $\mathcal P$ lie in a finite
+  separable extension of $L$, and for all but finitely many primes
+  $\mathfrak p$ of $\cO$ the arithmetic Frobenius at $\mathfrak p$ acts on
+  $\mathcal P$ by $[\phi_I]\mapsto[\phi_{\mathfrak p^{-1}I}]$.
+\item The field $H=L(j(\phi):\phi\in\mathcal P)$ is abelian over $L$ with
+  $\Gal(H/L)\cong\Pic(\cO)$, the Frobenius at almost every $\mathfrak p$
+  mapping to $[\mathfrak p]^{-1}$.  It is the subextension of the cover of
+  Theorem~\textup{\ref{thm:cft}} for $C_L$ with $D=0$ that corresponds to
+  the quotient $\Pic(C_L)/\langle[\infty_L]\rangle\cong\Pic(\cO)$; in
+  particular $H/L$ is unramified and $\infty_L$ splits completely in $H$.
+\item Let $N\in A_T$ be nonzero and let $\mathfrak n\subseteq\cO$ be an
+  ideal with $\cO/\mathfrak n\cong A_T/N$.  The pairs
+  $(\phi_I,\phi_I[\mathfrak n])$ are points of $X_0(N)$ with endomorphism
+  ring $\cO$, and for all but finitely many $\mathfrak p$ the Frobenius at
+  $\mathfrak p$ maps $(\phi_I,\phi_I[\mathfrak n])$ to
+  $(\phi_{\mathfrak p^{-1}I},\phi_{\mathfrak p^{-1}I}[\mathfrak n])$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Algebraicity and rigidity}
+Write $\cO=A_T[\beta]$, which is possible because $\cO/A_T$ is a
+torsion-free module of rank one over the principal ideal domain $A_T$, and
+let $\beta^2+u\beta+v=0$ with $u,v\in A_T$.  Every $\phi_I$ has a
+\emph{normalized presentation} $\phi_T=T+g\tau+\tau^2$, obtained by
+conjugating by a scalar, and its $\cO$-structure is given by an endomorphism
+$\phi_\beta$ with constant coefficient $\beta$.  Let $\Sigma$ be the scheme
+over $L$ of tuples $(g,\phi_\beta)$, with $\phi_\beta$ of $\tau$-degree
+$\delta(\beta)$, satisfying $\phi_\beta\phi_T=\phi_T\phi_\beta$,
+$\phi_\beta^2+\phi_u\phi_\beta+\phi_v=0$, and $\phi_\beta\equiv\beta$ modulo
+$\tau$.  By uniformization its $\Ci$-points are the normalized presentations
+of the $\phi_I$, finitely many; so $\Sigma$ is zero-dimensional.
+
+\begin{proposition}\label{prop:rigid}
+The tangent space of $\Sigma$ at every point is zero.  Hence $\Sigma$ is
+finite \'etale over $L$, and its points are defined over finite separable
+extensions of $L$.
+\end{proposition}
+
+\begin{proof}
+Let $\Omega=\Ci$ and consider a deformation over $\Omega[\epsilon]/(\epsilon^2)$
+with constant coefficients fixed; write $\delta_c$ for the first variation of
+$\phi_c$, an element of $M=\Omega\{\tau\}\tau$.  Since positive powers of
+$\tau$ kill $\epsilon$ on their right,
+\begin{equation}\label{eq:variation}
+  \delta_{cc'}=\delta_c\phi_{c'}+c\,\delta_{c'} .
+\end{equation}
+In particular $\delta_T=s\tau$ for some $s\in\Omega$, and the commutation
+relation gives
+\begin{equation}\label{eq:lin-comm}
+  \delta_T\phi_\beta-\beta\delta_T=\delta_\beta\phi_T-T\delta_\beta .
+\end{equation}
+Let $\cO$ act on $M$ on the right through $\phi$ and $\Omega$ on the left.
+As a module over $\Omega[t]$, with $t$ acting by right composition with
+$\phi_T$, $M$ is free on $\tau,\tau^2$: an element of $\tau$-degree $2i+1$ or
+$2i+2$ has the same leading term as a multiple of $\tau\phi_T^i$ or
+$\tau^2\phi_T^i$, and the degrees separate.  The ring $R=\Omega\otimes_{\Fq}
+\cO$ is a Dedekind domain, because $L$ has constant field $\Fq$ and
+$\operatorname{Spec}\cO$ is smooth.  $M$ is torsion-free over $R$ (if $rm=0$
+with $r\ne0$, then $N(r)m=0$ with $N(r)=r\bar r\in\Omega[t]\setminus\{0\}$),
+of rank one, hence projective of rank one.  Therefore on
+$W=M/(t-T)M$, a free module of rank one over $R/(t-T)\cong\Omega\times
+\Omega$ (separability), the right action of $\phi_\beta$ has the two distinct
+eigenvalues $\beta,\bar\beta$ with one-dimensional eigenspaces.
+
+The element $\phi_T-T=g\tau+\tau^2$ spans the $\beta$-eigenspace of $W$:
+$(\phi_T-T)\phi_\beta-\beta(\phi_T-T)=(\phi_\beta-\beta)\phi_T-T(\phi_\beta
+-\beta)=(t-T)(\phi_\beta-\beta)$, and its image in $W$ has coordinates
+$(g,1)\ne0$ in the basis $\tau,\tau^2$.  By~\eqref{eq:lin-comm},
+$s\tau$ lies in the same eigenspace, so $(s,0)$ is proportional to $(g,1)$,
+and $s=0$.  Then~\eqref{eq:lin-comm} reads $\delta_\beta\phi_T=T\delta_\beta$,
+and comparing $\tau$-degrees gives $\delta_\beta=0$.  By~\eqref{eq:variation}
+all $\delta_c$ vanish.
+\end{proof}
+
+\subsection{The ideal Frobenius}
+For an integral ideal $\mathfrak a$ let $P_{\mathfrak a}$ be the monic
+$\Fq$-linear polynomial with kernel $\phi_I[\mathfrak a]$.  Then
+$P_{\mathfrak a}\phi_c=\phi'_cP_{\mathfrak a}$ for $c\in\cO$, where
+$\phi'$ is the module with lattice $\mathfrak a^{-1}I$, and comparing
+leading coefficients shows that $\phi'$ is again normalized.  The finitely
+many normalized presentations have coefficients that are integral, with
+unit leading coefficients, outside a finite set of primes.
+
+\begin{lemma}\label{lem:ideal-frob}
+Outside a finite set of primes, for $\mathfrak p$ of residue degree $d$
+over $\Fq$, $P_{\mathfrak p}\equiv\tau^d\pmod{\mathfrak p}$.
+\end{lemma}
+
+\begin{proof}
+Fix integral representatives of the ideal classes.  For $\mathfrak p$
+outside their supports choose a representative $\mathfrak a$, prime to
+$\mathfrak p$, with $\mathfrak p\mathfrak a=(b)$.  The roots of
+$P_{\mathfrak p}$ are roots of $\phi_b$, whose coefficients are integral with
+unit leading coefficient, so $P_{\mathfrak p}$ is integral.  Factor
+$\phi_b=c\,P'_{\mathfrak a}P_{\mathfrak p}$, where $P'_{\mathfrak a}$ is the
+monic isogeny with kernel the $\mathfrak a$-torsion of the quotient module.
+Leading coefficients show that $c$ is a unit, and outside a finite set the
+fixed prime-to-$\mathfrak p$ isogeny $P'_{\mathfrak a}$ has unit linear
+coefficient.  The linear coefficient of $\phi_b$ is $b\in\mathfrak p$, so the
+linear coefficient of $P_{\mathfrak p}$ reduces to $0$.  Let $j>0$ be the
+least index of a nonzero term of the reduction.  The lowest term of
+$P_{\mathfrak p}\phi_c=\phi'_cP_{\mathfrak p}$ gives $\bar c^{\,q^j}=\bar c$
+for every $c\in\cO$; the residues fill $\cO/\mathfrak p=\mathbb F_{q^d}$, so
+$d\mid j$.  The $\tau$-degree of $P_{\mathfrak p}$ is $d$, so $j=d$ and the
+reduction is $\tau^d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:heegner}]
+(a) The multipliers of $I$ form $\cO$ because $\cO$ is the maximal order,
+and $cI=J$ with $c\in\Ci^\times$ forces $c\in L$; $\Pic(\cO)$ is finite.
+The action statement is the definition.
+
+(b) By Proposition~\ref{prop:rigid} the $j$-invariants $j=g^{q+1}$ are
+separable over $L$.  By Lemma~\ref{lem:ideal-frob}, $\tau^d\phi_c\equiv
+\phi'_c\tau^d$, so the reduction of $\phi_{\mathfrak p^{-1}I}$ is obtained
+from that of $\phi_I$ by raising coefficients to the power $q^d$, which is
+the action of the Frobenius at $\mathfrak p$.  The finitely many distinct
+$j$-invariants of $\mathcal P$ remain distinct modulo all but finitely many
+primes of the field they generate, so the Frobenius at $\mathfrak p$ maps
+$[\phi_I]$ to $[\phi_{\mathfrak p^{-1}I}]$.
+
+(c) The Galois action on $\mathcal P$ commutes with the action of
+$\Pic(\cO)$, which is simply transitive; so $\Gal(H/L)$ embeds in
+$\Pic(\cO)$ acting by translations, and $H/L$ is abelian.  By (b) the image
+contains the classes of almost all primes, which generate $\Pic(\cO)$
+(move divisors off a finite set).  Hence $\Gal(H/L)\cong\Pic(\cO)$ with
+$\mathrm{Frob}_{\mathfrak p}\mapsto[\mathfrak p]^{-1}$.  On the other hand
+$\Pic(\cO)=\Pic(C_L)/\langle[\infty_L]\rangle$ for the smooth projective model
+$C_L$.  Apply Theorem~\ref{thm:cft}(a) to $C_L$ with $D=0$, so that
+$U_D=C_L$, and $m=\deg(\infty_L)\cdot\#J(\Fq)$, where $J$ is the Jacobian:
+then $\Pic(C_L)\cong J(\Fq)\times\mathbb Z$ by $E\mapsto([E-\deg(E)D_0],
+\deg E)$, and $m[D_0]\in\langle[\infty_L]\rangle$, so
+$\Pic(C_L)/\langle[\infty_L]\rangle$ is a quotient of $J(\Fq)\times\mathbb
+Z/m$.  The corresponding subextension of $M_{0,m}$ is unramified, has group
+$\Pic(\cO)$ and Frobenius $\mathfrak p\mapsto[\mathfrak p]$, and
+$\infty_L$ splits completely in it.  Composing with inversion, it and $H$
+have Frobenius maps with the same kernel on divisors prime to a finite set,
+so they coincide by the argument at the end of the proof of
+Theorem~\ref{thm:cft}(b).
+
+(d) Since $\mathfrak n^{-1}I/I\cong\cO/\mathfrak n\cong A_T/N$ is cyclic, the
+pair is a point of $X_0(N)$.  For $\mathfrak p\nmid\mathfrak n$ the isogeny
+$P_{\mathfrak p}$ commutes with $\cO$ and maps $\phi_I[\mathfrak n]$ onto
+$\phi_{\mathfrak p^{-1}I}[\mathfrak n]$; by Lemma~\ref{lem:ideal-frob} its
+reduction is Frobenius, and the finitely many points $(\phi_I,\phi_I
+[\mathfrak n])$ have distinct reductions at almost all primes.
+\end{proof}
+
+This is the Drinfeld--Hayes theory of complex multiplication in its
+maximal-order case \cite{Dri74,Hay79}; %
+the proof uses Drinfeld's uniformization and Theorem~\ref{thm:cft}, and no
+reciprocity law for complex multiplication.
+
+%
+\section{Dominant input projection}
+\label{sec:dominant}
+
+\begin{theorem}\label{thm:dominant}
+%
+%
+Let $X\subseteq\mathbb A^{2n}_{\Ci}$ be an irreducible variety of dimension
+$n$, with coordinates $(x,y)$, whose projection to the $x$-coordinates is
+dominant.  Then the graph points $(x,e(x))\in X$ are Zariski dense in $X$.
+\end{theorem}
+
+\begin{proof}
+Let $Z\subsetneq X$ be closed; we find a graph point of $X$ outside $Z$.
+Since $X\to\mathbb A^n$ is dominant between varieties of the same dimension,
+it is generically finite, and by generic freeness there is a nonzero
+$f\in\Ci[x]$ such that the coordinate ring $B_0$ of $X_f=X\cap\{f(x)\ne0\}$
+is finite free of some rank $d\ge1$ over $\Ci[x,1/f]$.  The image of $Z$ has
+closure of dimension less than $n$, so after multiplying $f$ by a polynomial
+vanishing on it we may assume $X_f\cap Z=\varnothing$.  Fix a basis of $B_0$,
+and let $M_i(x)$, with entries in $\Ci[x,1/f]$, be the matrix of
+multiplication by $y_i$.
+
+Let $f_{\mathrm{top}}$ be the highest homogeneous part of $f$ and choose
+$\lambda\in A^n$ with $f_{\mathrm{top}}(\lambda)\ne0$, which is possible
+since $A$ is infinite.  For an integer $L$ put $a=\pit\theta^L\lambda\in\pit
+A^n$, choose $\rho=\rho_L\in[L/3,L/3+1]$ with
+$\rho-\tfrac q{q-1}\notin\mathbb Z+(-\delta_0,\delta_0)$ for a fixed
+$\delta_0\in(0,\tfrac12)$, and $r\in\Ci$ with $|r|=q^\rho$.  On the polydisc
+$x=a+rz$, $\|z\|\le1$, the relative size of $x-a$ against $|\pit\theta^L|$
+tends to $0$, so for large $L$ we have $|f(x)|=|f_{\mathrm{top}}(\lambda)|\,
+|\pit\theta^L|^{\deg f}$ there, $1/f$ is analytic, and the entries of the
+$M_i(a+rz)$, as elements of $\Ci\langle z\rangle$, have norm at most
+$q^{C_1L}$ for a constant $C_1$.
+
+The coefficients of $e(rz)=\sum_j r^{q^j}z^{q^j}/D_j$ have
+$\log_q$-norms $\varphi(j)=q^j(\rho-j)$, and
+$\varphi(j+1)-\varphi(j)=q^j\bigl((q-1)(\rho-j)-q\bigr)$.  So $\varphi$ has a
+unique maximum at the index $h$ with $h-1<\rho-\tfrac q{q-1}<h$, and the
+choice of $\rho$ gives $\varphi(h)-\varphi(j)\ge(q-1)\delta_0q^{h-1}$ for
+$j\ne h$.  Put $S=r^{q^h}/D_h$.  Then
+\[
+  e(rz)/S=z^{q^h}+E(z),\qquad \|E\|\le q^{-(q-1)\delta_0q^{h-1}}<1,
+\]
+and $\log_q|S|=\varphi(h)\ge q^h/(q-1)$ with $h\ge L/3-2$.
+
+Let $B=B_0\otimes_{\Ci[x,1/f]}\Ci\langle z\rangle$, by $x=a+rz$; it is finite
+free of rank $d$ over $\Ci\langle z\rangle$, with the maximum norm in the
+basis.  Since $a$ is a period, $e(x_i)=e(rz_i)$.  Put
+$g_i=(e(rz_i)-y_i)/S\in B$.  Then
+$\|m_{g_i}-z_i^{q^h}I\|\le\max(\|E\|,q^{C_1L}/|S|)<1$ for large $L$.  By
+Theorem~\ref{thm:FC}(b), $B$ is finite free of rank $dq^{nh}$ over
+$\Ci\langle w\rangle$ by $w_i\mapsto g_i$; the fibre over $w=0$ is nonzero
+and gives a point of $X_f$ with $\|x-a\|\le q^\rho$ and $y_i=e(x_i)$.  It is
+a graph point outside $Z$.
+\end{proof}
+
+The proof controls a finite free module over each polydisc; it makes no
+claim about a compactification of the whole exponential graph.
+
+%
+\section{Tropical existence}
+\label{sec:trop}
+%
+%
+
+\subsection{Conventions}
+We use the maximum convention: on the torus $\mathbb G_m^{2n}$ with
+coordinates $(X,Y)$, a point with $|X_i|=q^{u_i}$, $|Y_i|=q^{v_i}$ has
+tropicalization $(u,v)\in\mathbb R^{2n}$.  For an irreducible subvariety
+$V\subseteq\mathbb G_m^{2n}$ over $\Ci$ of dimension $d$, its
+tropicalization $T=\Trop(V)$ is a finite rational polyhedral complex of
+pure dimension $d$ with positive integer weights, balanced, equal to the
+closure of the image of $V(\Ci)$; monomial maps tropicalize to the induced
+linear maps, with closure of the image
+\cite{BG84,EKL06,Gub13,MS15}. %
+We write $\rec(T)$ for its recession fan.  We use the calculus of tropical
+Cartier divisors and stable intersections of Allermann--Rau
+\cite{AR10}: %
+intersecting a positive balanced cycle with the divisor of a convex
+piecewise linear function gives a positive balanced cycle, and stable
+intersection is local, commutative and associative, and agrees with
+transverse intersection, with lattice multiplicities, at transverse points.
+These statements are local and are applied below to locally finite
+complexes.  For a free variety $V\subseteq\Ga^{2n}$ no coordinate vanishes
+identically on $V$, so $V\cap\mathbb G_m^{2n}$ is dense in $V$; we write
+$\Trop(V)$ for the tropicalization of this open part.
+
+\subsection{The skeleton of the exponential}
+Let
+\[
+  M(u)=\max_{h\ge0}q^h(u-h),\qquad s_h=h+\tfrac{q}{q-1},\qquad
+  f(u,v)=\max\{M(u),v\}.
+\]
+
+\begin{proposition}\label{prop:skeleton}
+%
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $M(u)$ is the $\log_q$ of the Gauss norm of $e$ on the disc of
+  radius $q^u$.  It is continuous, strictly increasing and onto
+  $\mathbb R$, $M(u)=u$ for $u\le s_0$, its breakpoints are the $s_h$, and
+  $M(s_h)=q^{h+1}/(q-1)$.
+\item The divisor $H_1$ of $f$ consists of the rising edges $v=M(u)$, of
+  weight $1$, and the vertical edges $\{s_h\}\times(-\infty,M(s_h)]$, of
+  weight $q^{h+1}-q^h$; it is balanced.  Its support is the closure of
+  $\{(\log_q|x|,\log_q|e(x)|):x\ne0,\ e(x)\ne0\}$.
+\item Let $H=H_1\times\dots\times H_n\subseteq\mathbb R^{2n}$, the product
+  of the divisors of $f_i=f(u_i,v_i)$.  It is a locally finite, rational,
+  balanced complex, with finitely many cells in any region where the $u_i$
+  are bounded above.  For every bounded region $\Omega$ and every
+  sufficiently large $N$, the tropicalization of the graph of the truncation
+  $E_N(Z)=\sum_{h\le N}Z^{q^h}/D_h$ agrees with $H$ on $\Omega$, with weights.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The coefficient of $Z^{q^h}$ has $\log_q$-norm $-hq^h$, which gives the first
+statement of~(a).  Consecutive terms $h,h+1$ have equal norm exactly at
+$u=s_h$, all of them occur on the upper envelope, and $M(s_h)=q^h(s_h-h)=
+q^{h+1}/(q-1)$; the remaining assertions of~(a) follow.  For~(b): if
+$\log_q|x|$ is not a breakpoint, one term dominates and $\log_q|e(x)|=
+M(\log_q|x|)$; at $u=s_h$ the Newton polygon of $e(Z)-y$ has a segment of
+length $q^{h+1}-q^h$ at radius $q^{s_h}$ for every $y$ with $\log_q|y|\le
+M(s_h)$ \cite[Section~5]{BGR84}; %
+the roots are simple since $e'=1$.  Balancing at the vertex $(s_h,M(s_h))$
+reads $-(1,q^h)+(1,q^{h+1})+(q^{h+1}-q^h)(0,-1)=0$.  For~(c), only the
+breakpoints $s_h$ with $s_h$ below the bound occur, and for $N$ larger than
+all those $h$ the truncation has the same Newton polygon on the corresponding
+discs.
+\end{proof}
+
+\subsection{A finite test at infinity}
+For a pair $(u,v)$ let $\cD=\{u=0\}\cup\{v=u\}\subseteq\mathbb R^2$, the
+\emph{fast fan}, and for $1\le i\le n$ let
+\[
+  \cD^{(i)}=\{(u_j,v_j)_{j=1}^n:(u_i,v_i)=(0,0),\ (u_j,v_j)\in\cD\
+  (j\ne i)\},
+\]
+a finite union of $(n-1)$-dimensional linear subspaces of
+$\mathbb R^{2n}$.
+
+\begin{lemma}\label{lem:transversal}
+%
+Let $V\subseteq\mathbb G_m^{2n}$ be irreducible and satisfy
+\begin{equation}\label{eq:pair-rank}
+  \dim\pr_{(X_i,Y_i)_{i\in I}}V\ge|I|\qquad(I\subseteq\{1,\dots,n\}).
+\end{equation}
+Then for each $i$ one can choose $\rho_i\in\{u_i,\ u_i-v_i\}$ so that
+$\rho=(\rho_1,\dots,\rho_n)$ has rank $n$ on some top-dimensional cell of
+$\Trop(V)$.
+\end{lemma}
+
+\begin{proof}
+The field generated by the pairs $(X_i,Y_i)_{i\in I}$ is also generated by
+$(X_i,X_i/Y_i)_{i\in I}$, so the algebraic matroid of the $2n$ characters
+$X_i$, $X_i/Y_i$ on $V$ gives every union of $|I|$ pairs rank at least $|I|$.
+By Rado's theorem \cite{Rad42} %
+there is an algebraically independent choice of one character from each
+pair.  The resulting monomial map $V\to\mathbb G_m^n$ is dominant, so its
+tropicalization $\rho$ maps $\Trop(V)$ onto $\mathbb R^n$, and some top cell
+has rank $n$.
+\end{proof}
+
+\begin{theorem}\label{thm:tropA}
+%
+Let $V\subseteq\mathbb G_m^{2n}$ be irreducible of dimension $d\ge n$,
+satisfying~\eqref{eq:pair-rank}, let $T=\Trop(V)$ and $m=d-n$.  If
+\begin{equation}\label{eq:fastfan}
+  \dim\bigl(\rec(T)\cap\cD^{(i)}\bigr)\le m\qquad(1\le i\le n),
+\end{equation}
+then the stable intersection $T\cdot H$ is nonzero.
+\end{theorem}
+
+For $d=n$ condition~\eqref{eq:fastfan} says that $\rec(T)\cap\cD^{(i)}=\{0\}$
+for each $i$.  It is a finite polyhedral test and presupposes no
+intersection.
+
+\begin{lemma}\label{lem:LP}
+Let $P$ be a polyhedron, $B$ a linear map and $\lambda$ a linear functional
+with $\lambda(\xi)\le0$ for every $\xi\in\rec(P)$ with $B\xi=0$.  Then
+$\lambda(z)\le C(1+\|Bz\|)$ on $P$ for a constant $C$.
+\end{lemma}
+
+\begin{proof}
+The image of $P$ under $z\mapsto(Bz,\lambda(z))$ is a polyhedron with no
+nonzero recession vector of the form $(0,t)$, $t>0$; so its upper envelope
+over the first coordinates is finite where defined and bounded above by a
+finite piecewise affine function, which is at most $C(1+\|Bz\|)$.
+\end{proof}
+
+\begin{lemma}[Descending path]\label{lem:descend}
+Let $S$ be a finite balanced cycle of dimension $n$ in $\mathbb R^{2n}$ with
+$\rec(S)\cap\cD^{(i)}=\{0\}$.  Let $1\le i\le n$, let $\rho_j\in\{u_j,u_j-v_j\}$
+for $j>i$, and let $C$ be the locally finite balanced curve obtained from
+$S\cdot H_1\cdots H_{i-1}$ by cutting with $\rho_j=\gamma_j$ $(j>i)$ at
+generic levels.  If $z_i=(u_i,v_i)$ is nonconstant on some connected
+component of $C$, then $C\cdot H_i\ne0$.
+\end{lemma}
+
+\begin{proof}
+Suppose $C\cdot H_i=0$.  Then $f_i$ restricted to $C$ is harmonic, that is,
+balanced at every vertex.  Choose $p$ in the interior of the triangle with
+vertices $(1,0),(q,0),(0,1)$, which are slopes of $f$, such that
+$g=f_i-\langle p,z_i\rangle$ is nonconstant on an edge of $C$ along which
+$z_i$ varies.  Then $g$ is harmonic on $C$, and since $f(u,v)\ge\max(u,
+q(u-1),v)$ there are $\eta>0$ and $B_1$ with
+\begin{equation}\label{eq:coercive}
+  g(z)\ge\eta\|z_i\|-B_1 .
+\end{equation}
+Start on an edge along which $g$ strictly decreases.  At each vertex,
+balancing of the weighted outgoing slopes of $g$ gives another strictly
+decreasing edge.  This produces a descending path, along which $\|z_i\|$ is
+bounded by~\eqref{eq:coercive}.
+
+We claim that $R=\max_{k<i}\max(0,u_k)$ is bounded along the path.  Cover
+$C$ by the finitely many polyhedra obtained from the cells of $S$ by
+imposing a sign on each $u_k$, $k<i$, the equation $v_k=u_k$ where $u_k\le0$
+(on $H_k$, $u_k\le0<s_0$ forces the rising edge $v_k=u_k$), and the
+equations $\rho_j=\gamma_j$ for $j>i$.  On each, apply
+Lemma~\ref{lem:LP} with $\lambda=v_k$ and $Bz$ consisting of $z_i$ and the
+$u_k$ with $u_k\ge0$.  A recession direction $\xi$ with $B\xi=0$ has
+$\xi_i=0$, has $(\xi_{u_k},\xi_{v_k})$ on $\{u=0\}$ or on $\{v=u\}$ for
+$k<i$, and satisfies $\rho_j(\xi)=0$, hence lies on $\cD$, for $j>i$; so
+$\xi\in\rec(S)\cap\cD^{(i)}=\{0\}$.  Hence
+\begin{equation}\label{eq:vbound}
+  v_k\le C\bigl(1+\|z_i\|+R\bigr)\qquad(k<i)
+\end{equation}
+on the path.  If $R$ were unbounded, then by continuity it would take
+arbitrarily large values $u_k=R$ that are not breakpoints, where $v_k=M(R)$;
+then~\eqref{eq:vbound} would give $M(R)=O(1+R)$, contradicting $M(R)/R\to
+\infty$.  This proves the claim.
+
+Consequently only finitely many cells of the $H_k$ occur along the path, and
+the path lies in a finite polyhedral graph, possibly with unbounded rays.  A
+strictly descending path cannot repeat an edge, and it cannot run forever
+along an unbounded ray on which $g$ decreases linearly, since $g$ is bounded
+below by~\eqref{eq:coercive}.  This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tropA}]
+\emph{The case $d=n$.}  Take $S=T$ and the $\rho_i$ of
+Lemma~\ref{lem:transversal}, and put $S_0=S$, $S_i=S_{i-1}\cdot H_i$.  We
+show by induction that $S_{i-1}$ has a cell on which
+$(\rho_i,\dots,\rho_n)$ has rank $n-i+1$; for $i=1$ this is
+Lemma~\ref{lem:transversal}.  Cut $S_{i-1}$ by $\rho_j=\gamma_j$ ($j>i$) at
+generic levels in the image of such a cell, avoiding the images of the
+countably many cells on which $(\rho_{i+1},\dots,\rho_n)$ has deficient rank.
+This gives a curve $C$ on which $\rho_i$, hence $z_i$, is nonconstant, and
+Lemma~\ref{lem:descend} gives $C\cdot H_i\ne0$.  By commutativity of stable
+intersection, the same levels cut $S_i$ nontrivially, so $S_i$ has a cell
+of the required rank.  At the end $S_n=T\cdot H\ne0$.
+
+\emph{The case $d=n+m$, $m>0$.}  Choose $\rho$ by
+Lemma~\ref{lem:transversal} and a top cell $\sigma$ on which it has rank
+$n$, and choose $m$ rational linear forms $\Lambda$ such that $(\rho,\Lambda)$
+has rank $d$ on $\sigma$ and $\ker\Lambda$ meets the span of every cone of
+$\rec(T)\cap\cD^{(i)}$ only in $0$; by~\eqref{eq:fastfan} these cones have
+dimension at most $m$, and both conditions are open and nonempty.  Cutting
+$T$ by generic levels of $\Lambda$ through $\sigma$ gives a finite
+$n$-dimensional cycle $S$ with $\rec(S)\subseteq\rec(T)\cap\ker\Lambda$, so
+$\rec(S)\cap\cD^{(i)}=\{0\}$, and with a cell on which $\rho$ has rank $n$.
+The case already proved gives $S\cdot H\ne0$, and associativity gives
+$T\cdot H\ne0$.
+\end{proof}
+
+\subsection{A colourful intersection theorem}
+Let $W$ be a finite-dimensional real vector space with a Euclidean
+structure, and let
+\begin{equation}\label{eq:convexfn}
+  f_i(z)=\max_{\alpha\in B_i}\bigl(\langle\alpha,z\rangle+c_{i,\alpha}\bigr),
+  \qquad1\le i\le s,
+\end{equation}
+be finite-valued convex functions, locally the maximum of finitely many
+affine functions, with locally finite domains of linearity; the slope sets
+$B_i$ may be countably infinite, and we keep only slopes that are attained.
+Let $D_i=\spn(B_i-B_i)$ and let $P_i$ be the orthogonal projection onto
+$D_i$.
+
+\begin{theorem}\label{thm:colourful}
+%
+If $\dim\sum_{i\in I}D_i\ge|I|$ for every $I\subseteq\{1,\dots,s\}$, then
+$\divv(f_1)\cdots\divv(f_s)$ has nonempty stable support.  With integral
+slopes this is the integer-weighted stable intersection.
+\end{theorem}
+
+\begin{proof}
+\emph{Tilts.}  Choose $p_i$ in the relative interior of a polytope spanned
+by finitely many elements of $B_i$ with affine span $\aff(B_i)$.  For each
+$I$ and each choice $\alpha_i\in B_i$ ($i\in I$), linear dependence of
+$(\alpha_i-p_i)_{i\in I}$ is a proper algebraic condition on the $p_i$: as
+$p_i$ varies, $\alpha_i-p_i$ runs through a nonempty open subset of $D_i$,
+and by the hypothesis and Rado's theorem for vector spaces the $D_i$ have
+an independent transversal.  There are countably many conditions, so we may
+choose the $p_i$ with
+\begin{equation}\label{eq:tilt}
+  \{\alpha_i-p_i:i\in I\}\ \text{linearly independent for all $I$ and all
+  $\alpha_i\in B_i$.}
+\end{equation}
+Put $g_i(z)=f_i(z)-\langle p_i,z\rangle$.  It depends only on $P_iz$, and by
+the choice of $p_i$ there are $a_i>0$ and $b_i$ with
+$g_i(z)\ge a_i\|P_iz\|-b_i$.
+
+\emph{Bounded minimizers.}  For weights $t_i>0$ with $\sum t_i=1$ the function
+$\sum t_ig_i$ is coercive on $\Sigma=\sum_iD_i$, because $z\mapsto(P_iz)_i$
+is injective there, and depends only on the component in $\Sigma$; so it has
+minimizers in $\Sigma$.  We claim that all minimizers in $\Sigma$, for all
+positive weights and all sufficiently small translations of the arguments
+of the $f_i$, lie in one bounded set.  Otherwise take an unbounded sequence
+$z_\nu$ and pass to a subsequence on which each $\|P_iz_\nu\|$ is bounded
+($i\in I'$) or tends to infinity ($i\in J'$); $J'\ne\varnothing$ by
+injectivity.  A bounded right inverse of $z\mapsto(P_iz)_{i\in I'}$ gives
+bounded $z'_\nu$ with $P_iz'_\nu=P_iz_\nu$ for $i\in I'$, so the colours in
+$I'$ take the same values, while $g_j(z_\nu)>g_j(z'_\nu)$ for $j\in J'$
+eventually, uniformly in small translations.  So $z'_\nu$ improves the
+objective for every positive weight vector, a contradiction.
+
+\emph{General position.}  Translate the $f_i$ by small generic vectors.  For
+a fixed collection of cells, one from each domain-of-linearity complex,
+failure of the spaces $N_i=\spn(\partial f_i(z)-\partial f_i(z))$ to be in
+direct sum at a common point is a linear dependence $\sum\nu_i=0$ with
+$\nu_i\in N_i$ not all zero, and it imposes a nontrivial affine condition on
+the translation vectors.  There are countably many collections, so after a
+generic small translation the $N_i$ are in direct sum at every common point.
+Fix such a translation.
+
+\emph{Uniqueness of certificates.}  An optimizer $z$ for weights $t$ has a
+certificate $\sum_it_i(\beta_i-p_i)=0$ with $\beta_i\in\partial f_i(z)$.  If
+two certificates exist for the same weights $t_i\ge0$, at optimizers $z$ and
+$z'$, then summing the supporting inequalities
+$g_i(z')\ge g_i(z)+\langle\beta_i-p_i,z'-z\rangle$ with weights $t_i$ gives an
+equality, so each inequality with $t_i>0$ is an equality and $\beta_i\in
+\partial f_i(z')$; subtracting the two certificates at $z'$ and using the
+direct sum gives equal $\beta_i$ for all $i$ with $t_i>0$.  Certificates at
+weights on the boundary of the simplex are defined as limits; they exist by
+the bounded-minimizer step and local finiteness.
+
+\emph{The simplex argument.}  Suppose the translated functions have no
+common point of non-differentiability.  Then at every optimizer for positive
+weights some $f_i$ is differentiable.  Let $D'_i$ be the closure in the
+closed simplex of the set of positive $t$ admitting an optimizer at which
+$f_i$ is differentiable.  These closed sets cover the simplex, and for
+$t\in D'_i$ there is a certificate whose $i$-th subgradient is a single slope
+$\alpha_i\in B_i$ (limits of such certificates, with finitely many slopes
+visible on the bounded set of minimizers).  By the following form of the
+KKM lemma there is $t$ with $t\in D'_i$ whenever $t_i>0$: thicken the $D'_i$
+by $1/N$, take a subordinate partition of unity $(\varphi_i)$, apply
+Brouwer's fixed-point theorem to $t\mapsto(\varphi_i(t))_i$, and let
+$N\to\infty$.  By uniqueness, a single certificate at $t$ has
+$\beta_i=\alpha_i\in B_i$ for every $i$ with $t_i>0$, so $\sum_{t_i>0}t_i
+(\alpha_i-p_i)=0$, contradicting~\eqref{eq:tilt}.
+
+\emph{Conclusion.}  Hence the translated functions have a common point of
+non-differentiability, in the bounded set of minimizers.  By the direct-sum
+property the translated functions depend, near that point, on independent
+sets of linear coordinates, so the intersection of their divisors is
+nonzero there.  Letting the translations tend to $0$, these points stay
+bounded, and a limit point lies in the support of the stable intersection.
+\end{proof}
+
+\begin{theorem}\label{thm:tropB}
+%
+Let $V\subseteq\mathbb G_m^{2n}$ be irreducible of dimension $d$,
+satisfying~\eqref{eq:pair-rank}, and suppose that $T=\Trop(V)$ is, as a
+support, the stable intersection of $c=2n-d$ tropical hypersurfaces.  Then
+$T\cdot H\ne0$.
+\end{theorem}
+
+\begin{proof}
+Let $F_1,\dots,F_c$ be the tropical polynomials, with slope-difference
+spaces $B_1,\dots,B_c$, and let the $n$ exponential colours be $f_i$, with
+$D_{E,i}=\mathbb Re_{u_i}+\mathbb Re_{v_i}$; the three slopes $(1,0),(q,0),
+(0,1)$ of $f$ already give the coercivity used in
+Theorem~\ref{thm:colourful}.  We verify its hypothesis for the $c+n$
+colours.  Let $J$ be a set of hypersurface colours and $I$ a set of
+exponential colours.  By~\eqref{eq:pair-rank} and the projection theorem,
+some top cell $\sigma$ of $T$ projects to the pairs in $I$ with rank at
+least $|I|$.  At a relative interior point of $\sigma$ (after subdivision),
+the generic-translation description of the stable complete intersection
+%
+%
+gives $c$ linearly independent active normals, one from each $F_j$, which
+annihilate the tangent space of $\sigma$.  Hence
+$\dim\bigl(\sum_{j\in J}B_j+\sum_{i\in I}D_{E,i}\bigr)\ge|J|+|I|$: the
+normals give $|J|$ independent covectors vanishing on $T\sigma$, and the
+exponential colours give $|I|$ further covectors independent on $T\sigma$.
+Theorem~\ref{thm:colourful} and associativity of stable intersection give
+$T\cdot H\ne0$.
+\end{proof}
+
+The hypothesis of Theorem~\ref{thm:tropB} concerns the tropical variety
+itself: a tropicalization need not be the stable intersection of the
+tropical hypersurfaces of a set of defining equations.
+
+\subsection{Lifting}
+\begin{proposition}\label{prop:lift}
+%
+Let $V\subseteq\mathbb G_m^{2n}$ be irreducible of dimension $d\ge n$, and let
+$w\in\mathbb Q^{2n}$ be a point of $\Trop(V)\cap H$ at which a relatively
+open patch of top cells of $\Trop(V)$ and $H$ meet transversally, in the
+expected dimension $d-n$.  Then there is $(x,y)\in V(\Ci)$ with
+$y_i=e(x_i)$ for all $i$ and tropicalization $w$.
+\end{proposition}
+
+\begin{proof}
+First let $d=n$, so $w$ is an isolated transverse point.  By
+Proposition~\ref{prop:skeleton}(c), for large $N$ the tropicalization of
+the graph $\Gamma_N$ of $E_N$ agrees with $H$ near $w$, with weights.  By the
+lifting theorem of Osserman and Payne for proper intersections of
+subvarieties of a torus over an algebraically closed nontrivially valued
+field \cite{OP13}, %
+there are points $P_N\in V\cap\Gamma_N$ with tropicalization $w$.  Since $w$
+is rational, after rescaling the coordinates by scalars of norms $q^{w_j}$
+the fibre $\mathcal A_w$ of tropicalization over $w$ in the Berkovich
+analytification is the spectrum of the affinoid algebra
+$\Ci\langle Z_1^{\pm1},\dots,Z_{2n}^{\pm1}\rangle$, which is compact
+\cite{Ber90}. %
+On $\mathcal A_w$, $\sup|E_N(X_i)-e(X_i)|\to0$.  The closed sets
+$\mathcal A_w\cap V^{\mathrm{an}}\cap\{\max_i|Y_i-e(X_i)|\le\epsilon\}$ are
+nonempty, because they contain $P_N$ for large $N$, and decrease with
+$\epsilon$; their intersection is nonempty, and it is the Berkovich spectrum
+of the quotient of the affinoid algebra of $V\cap\mathcal A_w$ by the ideal
+generated by the $Y_i-e(X_i)$.  That quotient is therefore a nonzero
+strictly affinoid algebra over the algebraically closed field $\Ci$, so it
+has a $\Ci$-point \cite[6.1.2]{BGR84}, %
+which is the required point.
+
+If $d>n$, cut by $d-n$ characters $\chi_k$ whose tropical hyperplanes pass
+through $w$, transverse to the patch, with constants of the prescribed
+norms; the proper-intersection lifting theorem applies to the sliced
+intersection, and the compactness step is unchanged.
+\end{proof}
+
+The compactness is used after the tropical intersection has been confined
+to a single affinoid fibre; bounded sets of $\Ci$-points are not compact.
+The transversality hypothesis is used: positive stable intersection alone
+is not claimed to lift.  For analytic tropical intersection theory in
+general see Rabinoff \cite{Rab12}; the argument above needs only the
+algebraic lifting theorem and the compactness of one affinoid fibre.  %
+%
+%
+
+\begin{corollary}\label{cor:weak}
+%
+Let $V\subseteq\Ga^{2n}$ be free and rotund, of dimension $d\ge n$.  Suppose
+that cells of $\Trop(V)$ and of $H$ that meet do so in the expected
+dimension, with spanning tangent spaces, and that either
+\eqref{eq:fastfan} holds or $\Trop(V)$ is, as a support, a stable
+intersection of $2n-d$ tropical hypersurfaces.  Then $\Trop(V)\cap H\ne
+\varnothing$, the stable intersection $\Trop(V)\cdot H$ is positive, and
+$V$ has a graph point in the torus.
+\end{corollary}
+
+\begin{proof}
+Rotundity gives~\eqref{eq:pair-rank}.  By Theorem~\ref{thm:tropA} or
+Theorem~\ref{thm:tropB}, $\Trop(V)\cdot H\ne0$; by the transversality
+assumption it is supported on transverse meetings of top cells, which
+contain rational points, and Proposition~\ref{prop:lift} gives the graph
+point.
+\end{proof}
+
+%
+\section{The moving Frobenius scale}
+\label{sec:moving}
+%
+%
+%
+
+\subsection{Valued ultralimits}
+Let $\Omega$ be a complete algebraically closed non-archimedean field of
+characteristic $p$ containing $k$; its absolute value need not be the one
+at $\infty$.  Fix a nonprincipal ultrafilter $\cU$ on the positive integers,
+write $Q=q^N$, and let
+\[
+  \cM=\{(x_N):\sup_N|x_N|<\infty\}\big/\{(x_N):\lim_{\cU}|x_N|=0\},
+\]
+with the norm $|[x_N]|=\lim_{\cU}|x_N|$.  It is an algebraically closed
+valued field (inverses and roots of monic polynomials with bounded
+coefficients are bounded), with valuation ring $\cO$; the diagonal embeds
+$\Omega$ in $\cM$.  A subfield on which the norm is trivial maps injectively
+to the residue field; it is a \emph{coefficient field} if that map is onto.
+A trivially valued perfect subfield extends to a coefficient field: lift a
+transcendence basis of the residue field over its image and take the
+relative algebraic closure, which is trivially valued because valuations
+extending the trivial one to an algebraic extension are trivial.  Below,
+$K\subseteq\cM$ is a coefficient field such that
+\begin{equation}\label{eq:star}
+  t:=[\theta^{1/Q}]\in K,\quad K\supseteq K_{\mathrm{diag}}\ \text{a coefficient
+  field of the diagonal }\Omega,\quad t\ \text{transcendental over }
+  K_{\mathrm{diag}}.
+\end{equation}
+We identify the residue field of $\cM$ with $K$.  Sections~\ref{sec:height}
+and~\ref{sec:strong} verify~\eqref{eq:star} in the applications.
+
+\subsection{A Galois group in the normalized coefficients}
+Let $H_N(T)=\prod_{i=0}^N(1-\theta^{q^{i-N}}T)^{-1}$; each coefficient is
+bounded independently of $N$, and we let $H(T)\in\cM[[T]]$ be the
+coefficientwise ultralimit.  Writing $(1)$ for the coefficientwise $q$-th
+power, $H^{(1)}/H=(1-tT)/(1-\theta^qT)$.  Choose $G\in\Omega[[T]]$ with
+constant term $1$ and $G^{(1)}=(1-\theta^qT)^{-1}G$; its coefficients are
+found recursively by solving Artin--Schreier equations in $\Omega$.  Then
+\begin{equation}\label{eq:B}
+  H=GB,\qquad B^{(1)}=(1-tT)B,\qquad B=\sum_jb_jT^j,\quad b_0=1,\quad
+  b_j^q-b_j=-tb_{j-1}.
+\end{equation}
+The $b_j$ are algebraic over $\Fq(t)\subseteq K$, hence lie in $K$.
+
+\begin{lemma}\label{lem:galois}
+%
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The Galois group of the extension of $K_{\mathrm{diag}}(t)$ generated
+  by the $b_j$ acts on $B$ by multiplication by the full group
+  $1+T\Fq[[T]]$.
+\item For every finite subset $\Lambda\subseteq K$ there is $m_0$ such that
+  for every $m\ge m_0$ and $c\in\Fq$ there is an automorphism $\gamma$ of $K$
+  fixing $\Lambda$ and $K_{\mathrm{diag}}(t)$ with $\gamma(B)=(1+cT^m)B$.
+\item Such a $\gamma$ extends to an isometric automorphism of the
+  compositum $K\Omega\subseteq\cM$ fixing $\Omega$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Two solutions of~\eqref{eq:B} with constant term $1$ have quotient fixed
+by coefficientwise Frobenius, so the image lies in $1+T\Fq[[T]]$.  With the
+valuation of $K_{\mathrm{diag}}(t)$ at $t=\infty$, $v(t)=-1$, the relations
+give $-v(b_j)=q^{-1}+\dots+q^{-j}$, of reduced denominator $q^j$; so the
+extension through level $j$ has degree at least $q^j$, and the $j$
+equations give at most $q^j$.  Since the truncated group also has order
+$q^j$, all its translates of $B\bmod T^{j+1}$ occur, and the extensions are
+normal.  Pass to the inverse limit.
+
+(b) The field $E=K_{\mathrm{diag}}(t)(\Lambda)$ is finitely generated, so the
+relative algebraic closure of $K_{\mathrm{diag}}(t)$ in $E$ is finite over
+it, and its intersection with the Galois tower of~(a) is finite.  Hence the
+subgroup of $1+T\Fq[[T]]$ fixing that intersection is open and contains all
+$1+cT^m$ for $m\ge m_0$.  As the tower is Galois, it is linearly disjoint
+from $E$ over the intersection, so such an element extends to an
+automorphism of the tower composed with $E$ fixing $E$, and then to the
+algebraically closed field $K$.
+
+(c) Elements of $K$ that are linearly independent over $K_{\mathrm{diag}}$
+have residues linearly independent over the residue field of $\Omega$.
+Hence for $\kappa_i\in K$ independent over $K_{\mathrm{diag}}$ and $c_i\in
+\Omega$, $|\sum c_i\kappa_i|=\max_i|c_i|$: divide by a coefficient of maximal
+norm and reduce.  This description is preserved by $\gamma$, which fixes
+$\Omega$ and $K_{\mathrm{diag}}$.
+\end{proof}
+
+\subsection{Observations at a moving scale}
+Fix $u=(u_1,\dots,u_l)\in\Omega^l$ and integers $a_{ij,N}\in A$
+($1\le i\le n$, $1\le j\le l$) with $\deg a_{ij,N}\le N$.  For $\ell\ge0$ let
+$A_\ell\in\Mat_{n\times l}(\Fq)$ be the ultralimit of the matrix of
+coefficients of $\theta^{N-\ell}$ (it is constant on a set in $\cU$).  For
+$r\ge0$ let $a^{[r]}_{ij,N}$ be obtained by deleting the $r$ lowest
+coefficients and dividing by $\theta^r$, and put
+\[
+  w_r=\Bigl[\Bigl(\sum_jC_{a^{[r]}_{ij,N}}(u_j)\Bigr)_i^{1/Q}\Bigr]\in\cM^n .
+\]
+These are bounded.  Since $C_\theta=\theta+\tau$,
+\begin{equation}\label{eq:wrec}
+  w_{r-1}\equiv t\,w_r+w_r^{\,q}\pmod{\cO^n},
+\end{equation}
+so if $\rho=\|w_0\|>1$ then $\|w_r\|=\rho^{q^{-r}}>1$ for all $r$, and the
+residue of $w_r/c_r$, for $c_r$ of norm $\|w_r\|$ with $c_{r-1}=c_r^q$, is
+the coordinatewise $q^{-r}$-th power of the residue of $w_0/c_0$.
+
+Let $H_{N,h}=\prod_{i=0}^{N-h}(1-\theta^{q^{i-N}}T)^{-1}$, with ultralimit
+$H_h=H\prod_{i=0}^{h-1}(1-\theta^{q^{-i}}T)$, and let $h_{j,h}=[T^j]H_h$.  By
+induction on $C_\theta C_{\theta^a}$,
+\begin{equation}\label{eq:iterate}
+  C_{\theta^a}(U)=\sum_{j=0}^ah_j(\theta,\theta^q,\dots,\theta^{q^{a-j}})\,
+  U^{q^{a-j}},
+\end{equation}
+with $h_j$ the complete homogeneous symmetric polynomial of degree $j$.
+Taking $Q$-th roots, the coefficient of $u^{q^{-(r+\ell+j)}}$ coming from the
+$\theta^{N-\ell}$-part of $a^{[r]}$ is $A_\ell h_{j,r+\ell+j}$.  Put
+\begin{equation}\label{eq:pJ}
+  p^{(r)}_J=\sum_{\ell+j\le J}A_\ell\,h_{j,r+\ell+j}\,u^{q^{-(r+\ell+j)}}
+  \in(K\Omega)^n .
+\end{equation}
+
+\begin{lemma}\label{lem:approx}
+%
+There is $B_0\ge1$, depending only on $u$ and $\theta$, with
+\begin{equation}\label{eq:approx}
+  \|w_r-p^{(r)}_J\|\le B_0^{\,\sup_{s>J}(1+s)q^{-s}},
+\end{equation}
+and for $\gamma$ as in Lemma~\textup{\ref{lem:galois}(b)} with
+$\gamma(B)=(1+cT^m)B$, extended by Lemma~\textup{\ref{lem:galois}(c)},
+\begin{equation}\label{eq:translate}
+  \gamma\,p^{(r)}_J=p^{(r)}_J+c\,p^{(r+m)}_{J-m}\qquad(J\ge m).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A term of index $(\ell,j)$ has norm at most $\max(1,|\theta|)^{j/q^{r+\ell+j}}
+\max(1,\|u\|)^{1/q^{r+\ell+j}}$, and the ultrametric inequality bounds the
+tail by its largest term; this gives~\eqref{eq:approx}.  The factor $G$ and
+the finitely many diagonal factors relating $H_h$ to $H$ are fixed by
+$\gamma$, so $\gamma$ multiplies every $H_h$ by $1+cT^m$, that is,
+$\gamma h_{j,h}=h_{j,h}+c\,h_{j-m,h}$.  Substituting in~\eqref{eq:pJ} and
+reindexing $j'=j-m$ gives~\eqref{eq:translate}.
+\end{proof}
+
+The bound in~\eqref{eq:approx} tends to $1$, not to $0$, as $J\to\infty$; the
+arguments below use only that it is eventually less than any fixed
+number greater than $1$.
+
+\subsection{The angular obstruction}
+\begin{lemma}\label{lem:angular}
+%
+%
+Suppose $\|w_0\|=\rho>1$ and $w'_0\in w_0+\cO^n$.  Let $P_1,\dots,P_s\in K[Y]$
+have positive degrees and satisfy $|P_i(w'_0)|\le1$.  Then their highest
+homogeneous parts $G_1,\dots,G_s$ do not satisfy~\eqref{eq:J}.
+\end{lemma}
+
+\begin{proof}
+Choose $j$ with $|w_{0,j}|=\rho$ and let $b=\res(w'_0/w_{0,j})=\res(w_0/
+w_{0,j})\in K^n$.  Dividing $P_i(w'_0)$ by $w_{0,j}^{\deg P_i}$ and reducing
+gives $G_i(b)=0$.  Choose $m$ so large that Lemma~\ref{lem:galois}(b) gives
+$\gamma$ fixing all coefficients of the $P_i$, with $c=1$, and put
+$\delta=\rho^{q^{-m}}=\|w_m\|>1$.  Choose $J$ such that the bounds
+in~\eqref{eq:approx} for $p=p^{(0)}_J$ and $h=p^{(m)}_{J-m}$ are at most
+some $\eta$ with $1\le\eta<\delta$.  Then $\|p-w'_0\|\le\eta$, and Taylor
+expansion with $|P_i(w'_0)|\le1$ gives $|P_i(p)|\le\eta\rho^{e-1}$, where
+$e=\deg P_i$.  Since $\gamma$ is an isometry fixing the coefficients,
+\eqref{eq:translate} gives $|P_i(p+h)|\le\eta\rho^{e-1}$.  Expand
+$P_i(p+h)-P_i(p)$ by Hasse derivatives and divide by $w_{0,j}^{e-1}
+w_{0,j}^{q^{-m}}$, of norm $\rho^{e-1}\delta$.  The left side has norm at
+most $\eta/\delta<1$; lower-degree parts of $P_i$ contribute at most
+$1/\rho$ after normalization, and terms of order $k\ge2$ in $h$ at most
+$(\delta/\rho)^{k-1}$.  By the remark after~\eqref{eq:wrec}, the normalized
+residue of $h$ is $b^{q^{-m}}$.  Hence
+\begin{equation}\label{eq:dG}
+  dG_i(b)\bigl(b^{q^{-m}}\bigr)=0\qquad\text{for all large }m\text{ and all }i.
+\end{equation}
+The spans $W_M$ of $\{b^{q^{-m}}:m\ge M\}$ decrease and stabilize at some
+$W$ with $F(W)=W$ for the coordinatewise Frobenius $F$; so $W$ is defined
+over $\Fq$, and it contains $b$; also every $\Fq$-rational space containing
+$b$ contains all $b^{q^{-m}}$.  Thus $W=L_b$, and~\eqref{eq:dG} says that
+every $dG_i(b)$ vanishes on $L_b$, contrary to~\eqref{eq:J}.
+\end{proof}
+
+\subsection{Principal parts}
+Let $\Phi(Y)=tY+Y^q$ over $K$, and for $a\in A$ let $\Phi_a$ be the
+corresponding Carlitz action with $\theta$ replaced by $t$.  Note that
+$\Phi_a(z^{1/Q})=C_a(z)^{1/Q}$.
+
+\begin{proposition}\label{prop:principal}
+%
+Assume that
+\begin{equation}\label{eq:escape}
+  \textstyle\sum_i\Phi_{a_i}(w_{0,i})\notin\cO\qquad\text{for every nonzero }
+  a\in A^n .
+\end{equation}
+Then no nonconstant $P\in K[Y]$ has a zero in $w_r+\cO^n$ for any $r\ge0$;
+equivalently, $|P(w_0)|>1$ for every nonconstant $P\in K[Y]$.
+\end{proposition}
+
+\begin{proof}
+\emph{Two facts on closed balls.}  (i) If $Q_0\in K[Y]$ is nonconstant and
+$|Q_0(x)|\le1$, then $Q_0$ has a zero in $x+\cO^n$: choose $v\in K^n$ on
+which the highest form of $Q_0$ does not vanish; $Q_0(x+Tv)$ has leading
+coefficient of norm $1$ and constant term of norm at most $1$, so it has a
+root of norm at most $1$.  (ii) Write $Q_0(x+Z)=\sum_\nu d_\nu Z^\nu$.  Then
+$Q_0$ has a zero in $x+\cO^n$ if and only if $|d_0|\le\max_{\nu\ne0}|d_\nu|$:
+necessity is clear; for sufficiency choose a direction $c\in\cO^n$ whose
+residue avoids cancellation among the terms of maximal norm in the relevant
+degree, and apply the Newton polygon to $Q_0(x+cT)$.  The same holds for
+balls of radius $\eta>1$ with factors $\eta^{|\nu|}$, and these conditions
+are closed as $\eta\downarrow1$.
+
+By (ii), \eqref{eq:approx} and~\eqref{eq:translate}, if $P$ has a zero in
+$w_r+\cO^n$ then for every large $m$ and every $c\in\Fq$ it has a zero in
+$w_r+cw_{r+m}+\cO^n$: the ball criterion at the centre $p^{(r)}_J$ of radius
+$\eta$ is transported by $\gamma$ to the centre $p^{(r)}_J+cp^{(r+m)}_{J-m}$,
+and we let $J\to\infty$ and $\eta\downarrow1$.
+
+Suppose the proposition fails, and among the nonconstant $P\in K[Y]$ with a
+zero in some $w_r+\cO^n$ choose one of minimal degree $D$, with a zero $x$.
+By the previous paragraph there are zeros $x+\Delta_m$ with $\Delta_m\equiv
+w_{r+m}\pmod{\cO^n}$ and $\|\Delta_m\|=\rho^{q^{-r-m}}\to1$.  Write
+$P(x+Z)-P(x)=\sum_{\nu\ne0}d_\nu Z^\nu$.  If $M=\max_{\nu\ne0}|d_\nu|>1$,
+divide by a coefficient of norm $M$ and reduce: the result $Q_0\in K[Z]$ is
+nonzero without constant term, of degree less than $D$ (the degree-$D$
+coefficients of $P$ have norm at most $1$), and $|Q_0(\Delta_m)|\le\eta'
+\|\Delta_m\|^D<1$ for some $\eta'<1$ and large $m$; by (i), $Q_0$ has a zero
+in $w_{r+m}+\cO^n$, contradicting minimality.  So every positive-order Hasse
+derivative of $P$ has norm at most $1$ at $x$, and by (i) and minimality
+each is constant.  Hence $P=b+A_P$ with $A_P(X)=\sum_{i,j}b_{ij}X_i^{p^j}$
+additive.
+
+Subtracting the equations at $x$ and at the zeros in
+$w_r+cw_{r+m}+\cO^n$ shows that $A_P(cw_s)\in\cO$ for all $c\in\Fq$ and all
+large $s$.  Splitting the exponents $p^j$ by their class modulo
+$[\Fq:\Fp]$ and using the linear independence of the maps $c\mapsto c^{p^a}$
+on $\Fq$, and then taking a fixed $p$-power root (which preserves $\cO$),
+we obtain a nonzero row $\mathbf B=(\mathbf B_1,\dots,\mathbf B_n)$ of
+$q$-additive polynomials over $K$ with $\mathbf B(w_s)\in\cO$ for all large
+$s$.  The set $\mathcal R$ of such rows is stable under left multiplication
+by $K\{\tau\}$ and, by~\eqref{eq:wrec}, under right composition with
+$\Phi$.  Choose $\mathbf B\in\mathcal R\setminus\{0\}$ with the fewest
+nonzero components and, among those, with $\mathbf B_1\ne0$ of least
+$\tau$-degree.  Division gives $\mathbf B_1\Phi=D_0\mathbf B_1+R$ with
+$\deg R<\deg\mathbf B_1$, and $\mathbf B\Phi-D_0\mathbf B\in\mathcal R$ has
+smaller support or smaller first degree, so it is $0$.  Some component of
+$\mathbf B$ has nonzero $\tau^0$-coefficient (otherwise divide on the left by
+$\tau$).  Comparing linear coefficients and degrees gives $D_0=t+\alpha\tau$
+with $\alpha\ne0$, and after scaling the row commutes with $\Phi$ componentwise.
+The centralizer of $\Phi=t+\tau$ in $K\{\tau\}$ is $\Fq[\Phi]$ (the leading
+coefficient of a commuting element is fixed by the $q$-th power; subtract
+the corresponding power of $\Phi$ and induct).  So
+$\mathbf B=(\Phi_{a_1},\dots,\Phi_{a_n})$ with $0\ne a\in A^n$ and
+$\sum_i\Phi_{a_i}(w_{s,i})\in\cO$ for large $s$; applying $\Phi^s$
+and~\eqref{eq:wrec} gives $\sum_i\Phi_{a_i}(w_{0,i})\in\cO$,
+contradicting~\eqref{eq:escape}.  The equivalence with $|P(w_0)|>1$ is fact
+(i).
+\end{proof}
+
+%
+\section{An arithmetic obstruction}
+\label{sec:height}
+%
+%
+%
+
+Let $F/k$ be finitely generated, with fixed generators over $\Fq$.  For
+$z\in F$ let $\comp(z)$ be the least $L$ such that $z=P(g)/R(g)$ with
+polynomials $P,R$ over $\Fq$ of degree at most $L$ in the generators $g$.
+
+\begin{theorem}\label{thm:heightA}
+%
+Let $u_1,\dots,u_l\in F$ be $A$-linearly independent modulo Carlitz torsion,
+and fix $n$, $D$, $s$ and a finite set $\Xi\subseteq F^n$.  There is $C_0$
+such that the following holds.  Let $a_{ij}\in A$, let
+$y_i=\sum_jC_{a_{ij}}(u_j)+\xi_i$ with $\xi\in\Xi$, and let $P_1,\dots,P_s\in
+F[Y_1,\dots,Y_n]$ have degrees at most $D$ and highest homogeneous parts
+satisfying~\eqref{eq:J}, with $P_i(y)=0$ for all $i$.  Then
+\[
+  q^{\max_{i,j}\deg a_{ij}}\le C_0\Bigl(1+\max_{i,\nu}\comp\bigl(
+  \mathrm{coeff}_{Y^\nu}P_i\bigr)\Bigr),
+\]
+where zero entries $a_{ij}$ are ignored in the maximum.
+\end{theorem}
+
+\subsection{Canonical heights}
+Choose a normal projective model of $F$ over its finite constant field and a
+polarization, and let $v$ run over the prime divisors, with degrees $n_v$
+and normalized absolute values $|\cdot|_v$.  For $z\in F$ let
+\[
+  \lambda_v(z)=\lim_{j\to\infty}q^{-j}\log^+|C_{\theta^j}(z)|_v,\qquad
+  \widehat h(z)=\sum_vn_v\lambda_v(z).
+\]
+At each $v$, $\log^+|\theta z+z^q|_v-q\log^+|z|_v$ is bounded, and is $0$ if
+$|\theta|_v\le1$; summing the telescoping differences shows that the limit
+exists, that $\lambda_v(z)=\log^+|z|_v+O_v(1)$ with zero error where
+$|\theta|_v\le1$, that $\lambda_v(C_az)=q^{\deg a}\lambda_v(z)$ for $a\ne0$,
+and that $\lambda_v(z+z')\le\max(\lambda_v(z),\lambda_v(z'))$.  Let $S$ be
+the finite set of poles of $\theta,u_1,\dots,u_l$.  Elements of $F$ whose
+poles lie in $S$ and whose height is bounded form a finite set, since
+functions with poles bounded by a fixed divisor form a finite-dimensional
+vector space over the finite constant field.  If $\widehat h(z)=0$ and the
+poles of $z$ lie in $S$, the iterates $C_{\theta^j}(z)$ form a finite set, so
+$z$ is torsion.
+
+\begin{lemma}\label{lem:normcomp}
+%
+There is $c>0$ with $\widehat h\bigl(\sum_jC_{a_j}(u_j)\bigr)\ge c\max_j
+|a_j|_\infty$ for every $a\in A^l$.
+\end{lemma}
+
+\begin{proof}
+Put $\mathcal N(a)=\widehat h(\sum_jC_{a_j}(u_j))$.  It is subadditive,
+satisfies $\mathcal N(ba)=|b|_\infty\mathcal N(a)$, and $\mathcal N(a)\le
+C\max_j|a_j|_\infty$; so $\mathcal N(a/b)=\mathcal N(a)/|b|_\infty$ defines a
+seminorm on $k^l$, which extends by continuity to $\ki^l$.  If $\mathcal
+N(v)=0$ with $v\ne0$, the polynomial parts $a^{(j)}$ of the coordinates of
+$\theta^jv$ are infinitely many distinct rows with $\mathcal N(a^{(j)})$
+bounded; their images are distinct by independence, have poles in $S$, and
+have bounded height, which is impossible.  So $\mathcal N$ is a norm on
+$\ki^l$, bounded below on the compact unit sphere.
+\end{proof}
+
+\subsection{Low-complexity coefficients}
+Fix a prime divisor $v$ of $F$, a uniformizer $z$, and $d_1,\dots,d_a\in F$
+lifting a transcendence basis of the residue field $\kappa_v$ over its
+finite constant field $\mathbb F_{q'}$.  Then $F$ is finite over
+$F_*=\mathbb F_{q'}(z,d_1,\dots,d_a)$, and $v$ restricts to the $z$-adic
+valuation of $F_*$.  Let $\Omega$ be the completion of an algebraic closure
+of $F_v$, and form $\cM$ as in Section~\ref{sec:moving}.
+
+\begin{lemma}\label{lem:lowcomp}
+%
+%
+Let $f_N\in F^\times$ with $\comp(f_N)=L_N=o(Q)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $|v(f_N)|=O(L_N+1)$.
+\item For finitely many such sequences $f_{\nu,N}$, indexed by distinct
+  multi-indices $\nu$, the valuation of $\sum_\nu d^{Q\nu}f_{\nu,N}$ equals
+  the least valuation of its nonzero summands, for all large $N$.
+\item The subfield of $\cM$ generated by the elements $[f_N^{1/Q}]$ of this
+  kind, by $t=[\theta^{1/Q}]$, and by the diagonal algebraic closure
+  $K_{\mathrm{diag}}$ of $\mathbb F_{q'}(d_1,\dots,d_a)$ is trivially valued;
+  $K_{\mathrm{diag}}$ is a coefficient field of $\Omega$; and $t$ is
+  transcendental over $K_{\mathrm{diag}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) In a fixed basis of $F/F_*$, multiplication by an element of complexity
+$L$ has a matrix whose entries are rational functions in $(z,d)$ of degree
+$O(L+1)$.  Its characteristic polynomial, with denominators cleared, has
+bounded degree in the unknown and coefficients in $\mathbb F_{q'}[z,d]$ of
+degree $O(L+1)$, whose $z$-adic valuations are therefore $O(L+1)$ when
+nonzero; the Newton polygon gives~(a).  Substituting $f=z^{v(f)}f'$, dividing
+by the least $z$-power and reducing shows that the residue $r$ of
+$z^{-v(f_N)}f_N$ is a root of a nonzero polynomial of bounded degree with
+coefficients in $\mathbb F_{q'}[\bar d]$ of degree $O(L_N+1)$.
+
+(b) Suppose the summands of least valuation $\mu$ cancel; then
+$\sum_\nu\bar d^{Q\nu}r_\nu=0$, where the $r_\nu$ are the nonzero residues
+of $z^{-\mu}f_{\nu,N}$.  By~(a) each $r_\nu$ is a root of a polynomial
+$\varrho_\nu\in\mathbb F_{q'}[\bar d][X]$ of bounded degree, with
+coefficients of degree $O(L_N+1)$; remove a power of $X$ so that $0$ is not
+a root.  Let $F_0=\mathbb F_{q'}(\bar d)$, let $\mathcal R=\bigotimes_\nu
+F_0[X_\nu]/(\varrho_\nu)$, and let
+\[
+  \Psi(U)=c\,N_{\mathcal R/F_0}\Bigl(\sum_\nu U^\nu X_\nu\Bigr)\in F_0[U],
+\]
+the norm form of $\mathcal R$, with $c$ a power of $\prod_\nu
+\mathrm{lead}(\varrho_\nu)$ chosen to clear denominators.  In the monomial
+basis of $\mathcal R$ multiplication by $X_\nu$ is given by a companion
+matrix, so $\Psi\in\mathbb F_{q'}[\bar d][U]$ has bounded $U$-degree and
+coefficients of degree $O(L_N+1)$.  Over an algebraic closure, $\Psi$ is up
+to the constant $c$ the product of $\sum_\nu U^\nu\zeta_\nu$ over all tuples
+$(\zeta_\nu)$ of roots of the $\varrho_\nu$, counted with multiplicity; every
+factor is nonzero, and the factor with $\zeta_\nu=r_\nu$ vanishes at
+$U=\bar d^{\,Q}$.  So $\Psi\ne0$ and $\Psi(\bar d^{\,Q})=0$.  For large $N$
+the degree $O(L_N+1)$ is less than $Q$, so the monomials of the terms
+$\psi_\mu(\bar d)\bar d^{\,Q\mu}$ of $\Psi(\bar d^{\,Q})$ lie in the disjoint
+boxes $Q\mu+[0,Q)^a$, and the algebraic independence of the $\bar d_i$
+forces $\Psi=0$, a contradiction.
+
+(c) Let $g$ be a polynomial in the diagonal $d_i$ and finitely many chosen
+roots $[f_{k,N}^{1/Q}]$.  Then $g^Q$ is a sum as in~(b), after collecting
+equal multi-indices, of elements of complexity $o(Q)$; if it is nonzero on a
+set in $\cU$ its valuation is $o(Q)$ by (a) and (b), so $|g|=1$.  Hence the
+ring generated is trivially valued, and so is its fraction field, together
+with $t$ ($\theta$ has bounded complexity) and with $K_{\mathrm{diag}}$,
+which is algebraic over it.  The residue field of $\Omega$ is the algebraic
+closure of that of $F_v$, which is algebraic over $\mathbb F_{q'}(\bar d)$,
+so $K_{\mathrm{diag}}$ is a coefficient field of $\Omega$.  If $t$ were
+algebraic over $K_{\mathrm{diag}}$, a nonzero relation $\sum_\mu c_\mu(d)t^\mu=0$
+with $c_\mu\in\mathbb F_{q'}[d]$ would, after raising to the $Q$-th power,
+give a sum as in~(b) whose coefficients are fixed nonzero polynomials in the
+transcendental $\theta$, of bounded valuation; it cannot tend to $0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:heightA}}
+%
+%
+Replacing $P_i$ by $P_i(Y+\xi)$ changes coefficients by bounded complexity
+and leaves highest forms unchanged, so we may take $\xi=0$.  Suppose the
+theorem fails.  Then there are data with $N=\max\deg a_{ij}\to\infty$ and
+$L_N=1+\max\comp(\mathrm{coeff}\,P_{i,N})=o(q^N)$.  By
+Lemma~\ref{lem:normcomp} some $y_{i,N}$ has $\widehat h(y_{i,N})\ge cq^N$;
+only the places of $S$ contribute, so on a subsequence a fixed $v\in S$ has
+$\max_i\log^+|y_{i,N}|_v\gg q^N$, while $\log^+|y_{i,N}|_v=O(q^N)$ always.
+Form $\cM$ over the completed algebraic closure $\Omega$ of $F_v$ with an
+ultrafilter on this subsequence, and let $w_0=[y_N^{1/Q}]$, the moving-scale
+observation of Section~\ref{sec:moving}; then $\|w_0\|>1$.  On a set in
+$\cU$ the degrees and the patterns of vanishing coefficients of the
+$P_{i,N}$ are constant.  Let $P_i^*$ be the polynomial whose coefficients
+are the classes of the $Q$-th roots of those of $P_{i,N}$.  By
+Lemma~\ref{lem:lowcomp}(c) these coefficients, $t$ and $K_{\mathrm{diag}}$
+generate a trivially valued field; extend it to a coefficient field $K$, so
+that~\eqref{eq:star} holds.  Since $Q$-th roots commute with field
+operations, $P_i^*(w_0)=[P_{i,N}(y_N)^{1/Q}]=0$.
+
+It remains to see that the highest forms of the $P_i^*$
+satisfy~\eqref{eq:J}.  For fixed degrees and vanishing patterns,
+\eqref{eq:J} is a finite Boolean combination of existential conditions on
+the coefficients with parameters in $\Fq$ (one for each of the finitely many
+$\Fq$-rational subspaces).  It holds for the $P_{i,N}$ over $\overline F$, so
+by \L o\'s's theorem it holds for their classes in the ultraproduct
+$\prod_{\cU}\overline F$, and, applying the ultraproduct of the
+automorphisms $c\mapsto c^{1/Q}$, for the classes of the rooted
+coefficients.  The map from the field generated by these classes to $\cM$,
+induced by taking limits, is a field embedding, because by
+Lemma~\ref{lem:lowcomp}(c) every nonzero element maps to an element of norm
+$1$; and \eqref{eq:J} is preserved under embeddings of algebraically closed
+fields, by model completeness of algebraically closed fields.  So the
+$P_i^*$ satisfy~\eqref{eq:J}, and $P_i^*(w_0)=0$ with $\|w_0\|>1$
+contradicts Lemma~\ref{lem:angular}.
+\qed
+
+%
+\section{Bounded denominators}
+\label{sec:kummer}
+%
+%
+
+Let $F/k$ be finitely generated, $u_1,\dots,u_l\in F$ independent modulo
+torsion, $F_{\mathrm{tor}}$ the field obtained by adjoining all Carlitz
+torsion, and $H\subseteq\Ahat^{\,l}$ the closed image of the action of
+$\Gal(\overline F/F_{\mathrm{tor}})$ on compatible systems of division
+points of the $u_j$.
+
+\begin{lemma}\label{lem:kummer}
+%
+There is a nonzero $b\in A$ with $b\Ahat^{\,l}\subseteq H$.
+\end{lemma}
+
+\begin{proof}
+The image $\mathcal U$ of the cyclotomic action is open by~\ref{C2}, and $H$
+is stable under multiplication by $\mathcal U$.  The differences of
+elements of $\mathcal U$ contain $b_1\Ahat$ for some $b_1\ne0$: take a
+principal congruence subgroup of suitable level, enlarged to include the
+finitely many primes with residue field of size $2$, and note that locally
+outside the level every element is a difference of two units when the
+residue field has more than two elements.  Hence $b_1H_0\subseteq H$ for the
+closed $\Ahat$-span $H_0$ of $H$.  Choose $g\in\mathcal U$ with $g-1$
+generating $b_2\Ahat$; for a cocycle $f$ of the abelian group $\mathcal U$
+the identity $(g-1)f(h)=(h-1)f(g)$ shows that $b_2$ kills the first
+cohomology with finite torsion coefficients.  The saturation of the
+$A$-span of the $u_j$ modulo torsion has finite index: if $C_a(z)=
+\sum_jC_{c_j}(u_j)$ plus torsion, reduce $z$ by $A$-combinations of the
+$u_j$ until $\deg c_j<\deg a$; the reduced $z$ has bounded canonical height
+and poles in a fixed finite set, so it lies in a finite set.  Let $b_3$
+annihilate the saturation quotient.  If $c\in(A/a)^l$ annihilates
+$H_0\bmod a$, an $a$-division point of $\sum C_{c_j}(u_j)$ lies in
+$F_{\mathrm{tor}}$; the cohomological bound gives an $F$-rational
+$a$-division point of its $b_2$-multiple, and then $a\mid b_2b_3c_j$ for all
+$j$.  By duality of finite $A/a$-modules, $b_2b_3(A/a)^l\subseteq H_0\bmod a$
+for every $a$, so $b_2b_3\Ahat^{\,l}\subseteq H_0$, and $b=b_1b_2b_3$ works.
+\end{proof}
+
+\begin{lemma}\label{lem:torsorbit}
+%
+Fix $n$, $D$ and an open subgroup $\mathcal U\subseteq\Ahat^\times$.  Let
+$W\subseteq\Ga^n$ be defined by polynomials of degree at most $D$ whose
+highest forms have no common nonzero $\Fq$-rational zero.  If $W$ contains a
+translate of $\{[a]\xi:a\in\mathcal U\}$ for a torsion point $\xi\in\Ga^n$,
+then the order of $\xi$ has norm bounded in terms of $n$, $D$ and
+$\mathcal U$ only.  If $W$ contains a translate of an $A$-submodule of
+torsion, its exponent is bounded in the same way.
+\end{lemma}
+
+\begin{proof}
+Suppose not, with orders tending to infinity; absorb the translations into
+the equations, which does not change their highest forms.  By diagonal
+extraction over the countably many rows $a\in A^n$, we may assume that for
+each row either $C_a(\xi)$ is a fixed torsion point or its order tends to
+infinity; the rows of the first kind form a saturated submodule.  After a
+unimodular change of coordinates over $A$ it is spanned by the first
+coordinates, and after passing to an open subgroup these coordinates are
+fixed; in the remaining $s>0$ coordinates every nonzero row has order
+tending to infinity.  Identify the closure of the torsion with
+$(\ki/A)^s$ by~\ref{C1}; its characters are indexed by $A^s$, via the
+coefficient of $\theta^{-1}$ and a nontrivial character of $\Fq$.  The
+normalized counting measures on the orbits converge weakly to Haar measure:
+on a fixed nonzero character the average is that of a primitive additive
+character of $A/a$ over a congruence-open subgroup of units, with the
+conductor tending to infinity; it factors over primes, vanishing at primes
+outside the level for exponent at least $2$, of absolute value
+$1/(|\mathfrak p|-1)$ for exponent $1$, and vanishing at primes in the level
+for large conductor exponent.  The support of Haar measure is Zariski dense
+in the $s$ free coordinates.  The polynomials in these coordinates obtained
+from the equations have bounded degree $D'$; choose finitely many points of
+the support at which evaluation of polynomials of degree at most $D'$ is
+injective, a nonzero-determinant condition that is open, and use weak
+convergence to find such points on every late orbit.  So each restricted
+equation vanishes identically, and $W$ contains a translate of a
+positive-dimensional Carlitz submodule, hence a curve $T\mapsto
+\beta+(C_{c_1}(T),\dots,C_{c_n}(T))$ with some $c_i\ne0$.  Its direction at
+infinity is the nonzero $\Fq$-vector of leading coefficients of the $c_i$ of
+maximal degree, and every highest form vanishes there, a contradiction.  For
+a torsion submodule of unbounded exponent, apply this to elements of
+unbounded order with $\mathcal U=\Ahat^\times$.
+\end{proof}
+
+\begin{proposition}\label{prop:denominators}
+%
+Let $y\in\overline F^{\,n}$ have coordinates in the divisible hull, including
+torsion, of the module generated by the $u_j$, and let $y$ lie on a variety
+$W$ defined over $F$ by polynomials of degree at most $D$ whose highest forms
+satisfy~\eqref{eq:J-rational}.  Then there are a nonzero $b\in A$, fixed
+$b$-division points $v_j$ of the $u_j$ and a finite set $\mathcal T$ of
+torsion vectors, depending only on $F$, $u$, $n$ and $D$, with
+\[
+  y_i=\sum_jC_{a_{ij}}(v_j)+\xi_i,\qquad a_{ij}\in A,\quad\xi\in\mathcal T .
+\]
+\end{proposition}
+
+\begin{proof}
+Write the non-torsion coefficient matrix of $y$ as $(a_{ij}/a)$ over $k$.
+Since $W$ is defined over $F$, the conjugates of $y$ over $F_{\mathrm{tor}}$
+lie on $W$; by Lemma~\ref{lem:kummer} their differences from $y$ include
+the torsion submodule obtained by applying the coefficient matrix to
+$b\Ahat^{\,l}$.  If some entry had reduced denominator of unbounded norm,
+this submodule would have unbounded exponent, contrary to
+Lemma~\ref{lem:torsorbit}.  After clearing the resulting bounded
+denominators and fixing division points $v_j$ (a fixed finite extension of
+$F$), the remaining torsion vector has a Galois orbit under an open
+cyclotomic group, so Lemma~\ref{lem:torsorbit} bounds its order, and there
+are finitely many possibilities.
+\end{proof}
+
+%
+\section{Strong exponential closedness}
+\label{sec:strong}
+%
+%
+
+\subsection{Standing hypotheses}
+\label{subsec:standing}
+In this section $X\subseteq\Ga^n$ is an irreducible variety over $\Ci$ of
+dimension $d\ge1$, $V\subseteq X\times\Ga^n$ is an irreducible variety of
+dimension $n$, dominant over $X$, and $P_1,\dots,P_s$ are polynomials in $Y$
+whose coefficients are regular functions on an open subset of $X$; $X_{\rm
+bad}\subseteq X$ is finite.  We assume:
+\begin{enumerate}[label=(S\arabic*),leftmargin=*]
+\item\label{S1} $a\cdot x$ is nonconstant on $X$ for every nonzero $a\in
+  A^n$, and $X$ contains no affine line whose direction lies in $k^n$;
+\item\label{S2} for $x\in X\setminus X_{\rm bad}$ the coefficients are
+  regular at $x$, the fibre is $V_x=\{y:P_i(x,y)=0\ \forall i\}$, the highest
+  $Y$-forms $G_{i,x}$ of the $P_i(x,\cdot)$ have constant degrees and
+  satisfy~\eqref{eq:J}, and their common zero set $Z_x$ satisfies
+  $\dim(Z_x\cap L)\le\max(0,\dim L-d)$ for every $\Fq$-rational linear
+  subspace $L$.
+\end{enumerate}
+A field of definition of these data is a subfield of $\Ci$ over which $X$,
+$V$, the $P_i$ and $X_{\rm bad}$ are defined.
+
+\begin{lemma}[Finite strong hull]\label{lem:hull}
+%
+Assume Hypothesis~\ref{hyp:SP}, and let $F_0$ be a finitely generated field.
+There are $k$-linearly independent $d_0=\pit,d_1,\dots,d_l\in\Ci$ and a
+finitely generated field $F\supseteq F_0(d,e(d))$, algebraic over
+$k(d,e(d))$, such that, with $\mathsf D=\sum_jkd_j$,
+\begin{equation}\label{eq:hull}
+  \trdeg_FF\bigl(x,e(x)\bigr)\ge\dim_k\bigl((\mathsf D+\textstyle\sum_ikx_i)/
+  \mathsf D\bigr)\qquad(x\in\Ci^n).
+\end{equation}
+Moreover $e(d_1),\dots,e(d_l)$ are $A$-independent modulo torsion.
+\end{lemma}
+
+\begin{proof}
+For a finite tuple $b$ put $\delta(b)=\trdeg_kk(b,e(b))-\dim_k(\sum kb_i)$,
+a nonnegative integer by Hypothesis~\ref{hyp:SP}.  Let $b_0$ consist of
+$\pit$ and generators of $F_0$, choose an extension $b$ of $b_0$ minimizing
+$\delta$, and let $d$ be a $k$-basis of $\sum kb_i$ containing $\pit$; by the
+Carlitz division equations $\delta(d)=\delta(b)$ and $k(b,e(b))$ is
+algebraic over $k(d,e(d))$.  Put $F=k(b,e(b))$.  Minimality of $\delta$ under
+the extension of $b$ by $x$ gives~\eqref{eq:hull}.  A relation
+$\sum_jC_{a_j}(e(d_j))=$ torsion with $a\ne0$ would give $\sum a_jd_j\in
+k\pit+A\pit$, a $k$-linear relation among $d_0,\dots,d_l$.
+\end{proof}
+
+\begin{lemma}[Reduction to full dependence]\label{lem:reduce}
+%
+Assume Hypothesis~\ref{hyp:SP} and \ref{S1}--\ref{S2}, and let $F,\mathsf D$
+be as in Lemma~\textup{\ref{lem:hull}} for a finitely generated field of
+definition $F_0$.  Every graph point $(x,e(x))\in V$ with $x\notin X_{\rm
+bad}$ either is generic in $V$ over $F$ or satisfies $x\in\mathsf D^n$.
+\end{lemma}
+
+\begin{proof}
+Let $r=n-\dim_k((\mathsf D+\sum kx_i)/\mathsf D)$.  If $r=0$, \eqref{eq:hull}
+gives $\trdeg_FF(x,e(x))\ge n=\dim V$.  Let $1\le r<n$, and choose an
+$r\times n$ matrix $M$ over $A$ of rank $r$ with $Mx\in\mathsf D^r$.  Row
+operations over $A$ preserve this; if the leading coefficient vectors of the
+rows (the coefficients of the top power of $\theta$ in each row) are
+$\Fq$-dependent, adding $\theta$-power multiples of other rows to a row of
+maximal degree among those in the dependence lowers the sum of the row
+degrees, and no row becomes zero.  So we may assume these vectors
+$\ell_1,\dots,\ell_r\in\Fq^n$ are independent; then the highest form of the
+$k$-th Carlitz observation $C_{M_k}(y)$ is $\ell_k(y)^{q^{e_k}}$.  By~\ref{S1}
+the set $X\cap\{Mx'=Mx\}$ has dimension $h\le\min(d-1,n-r-1)$: it is a proper
+subset of $X$, and if a component had dimension $n-r$ it would be a
+$k$-rational affine space inside $X$.  Since $Mx\in\mathsf D^r\subseteq F^r$,
+$\trdeg_FF(x)\le h$.  The output $y=e(x)$ lies on
+$W=V_x\cap\{C_My'=e(Mx)\}$, whose cone at infinity lies in $Z_x\cap L$ with
+$L=\{\ell_1=\dots=\ell_r=0\}$ of dimension $n-r$, and $e(Mx)$ is algebraic
+over $F$.  An affine variety of positive dimension has the same dimension as
+its cone at infinity, so by~\ref{S2} $\dim W\le\max(0,n-r-d)$.  Hence
+$\trdeg_FF(x,y)\le h+\max(0,n-d-r)<n-r$ (use $h\le d-1$ if $r\le n-d$ and
+$h\le n-r-1$ otherwise), contradicting~\eqref{eq:hull}.  So $r=n$, that is,
+$x\in\mathsf D^n$.
+\end{proof}
+
+\begin{lemma}[The non-period part]\label{lem:nonperiod}
+%
+In the situation of Lemma~\textup{\ref{lem:reduce}} there are elements
+$d'_1,\dots,d'_l\in\mathsf D$, a finite set $\mathcal T'\subseteq(k\pit)^n$
+and constants $C'$, $B$ such that every graph point $(x,e(x))\in V$ with
+$x\in\mathsf D^n\setminus X_{\rm bad}$ and $\|x\|\le R$ has the form
+\[
+  x_i=\sum_ja_{ij}d'_j+c_i+\pit b_i,\qquad a_{ij},b_i\in A,\quad
+  c\in\mathcal T',\quad\deg a_{ij}\le C'+\log_q(2+\log^+R).
+\]
+In particular the vectors $x-\pit b$ occurring take $O((2+\log R)^B)$
+values, each of norm $O(\log R)$.
+\end{lemma}
+
+\begin{proof}
+For $x\in\mathsf D^n$ the coordinates of $y=e(x)$ lie in the divisible hull,
+including torsion, of the module generated by $u_j=e(d_j)$, $1\le j\le l$,
+which are independent modulo torsion; and $y\in V_x$, a variety defined over
+$F$ (as $x\in F^n$) by polynomials of bounded degree whose highest forms
+satisfy~\eqref{eq:J}, hence~\eqref{eq:J-rational}.  Proposition~\ref{prop:denominators}
+gives $b_0\in A$, division points $v_j$ and a finite set $\mathcal T$ with
+$y_i=\sum_jC_{a_{ij}}(v_j)+\xi_i$.  Choose $d'_j$ with $e(d'_j)=v_j$; then
+$b_0d'_j-d_j\in\pit A$, so $d'_j\in\mathsf D$; choose $c_i\in k\pit$ with
+$e(c_i)=\xi_i$.  Then $x_i-\sum_ja_{ij}d'_j-c_i\in\ker e=\pit A$.  Let
+$N=\max\deg a_{ij}$.  If $\|x\|\le R$, the ultrametric inequality gives
+$\deg b_i\le O(1)+\max(N,\log_q^+R)$, whatever cancellation occurs among the
+other terms.  Over the finitely generated field $F'=F(v,\mathcal T,\pit)$,
+with fixed generators, the coefficients of the polynomials $P_i(x,Y+\xi)$
+therefore have complexity $O(1+N+\log^+R)$, and their highest forms
+satisfy~\eqref{eq:J}.  Theorem~\ref{thm:heightA}, applied to $v$ and the
+translates by $\mathcal T$, gives $q^N\le C(1+N+\log^+R)$, hence the bound
+on $N$; the number of matrices $(a_{ij})$ of degree at most $N$ is
+$q^{nl(N+1)}=O((2+\log R)^{nl})$.
+\end{proof}
+
+\begin{lemma}[Lattice points]\label{lem:lattice}
+%
+%
+%
+Let $X\subseteq\Ci^n$ be irreducible of dimension $d\ge1$, containing no
+affine line with direction in $k^n$, and let $C\ge1$.  Uniformly for $c\in
+\Ci^n$ with $\|c\|\le CR$,
+\[
+  \#\{x\in X\cap(c+\pit A^n):\|x\|\le R\}\ll_{X,C}R^{d-1/4}\qquad(R\ge2).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Reduction to curves.}  Choose $d-1$ linear forms over $A$ cutting the
+projective set of directions at infinity of $X$, of dimension at most $d-1$,
+successively down to dimension at most $0$; then every fibre of their joint
+map $\ell$ on $X$ has dimension at most $1$.  On $X\cap(c+\pit A^n)$ the
+values $\ell(x)\in\ell(c)+\pit A^{d-1}$ of norm $O(R)$ take $O(R^{d-1})$
+values, and each fibre has boundedly many components of bounded degree, none
+of them a line with direction in $k^n$.  A line with direction outside
+$k^n$ contains at most one point of $c+\pit A^n$.  So it suffices to show
+that an irreducible nonlinear curve $Y$ of bounded degree has
+$O(R^{3/4})$ points of $c+\pit A^n$ of norm at most $R$, uniformly.
+
+\emph{Plane curves.}  Write $x=c+\pit\xi$ with $\xi\in A^n$, $\|\xi\|\le C'R$.
+Choose coordinates $\xi_1$, nonconstant on the curve, and $\xi_2$, not affine
+linear in $\xi_1$ on it; the projection to $(\xi_1,\xi_2)$ maps the curve
+with fibres of bounded size onto an irreducible plane curve $C'$ of degree
+$\Delta\ge2$, $\Delta$ bounded.  Suppose $C'$ has more than $\Delta^2$ points in
+$A^2$ of norm $O(R)$.  By B\'ezout every curve of degree at most $\Delta$
+through them contains $C'$, so the equation of $C'$ spans the kernel of the
+evaluation matrix of the monomials of degree at most $\Delta$ at these points;
+that matrix has entries in $A$, so by Cramer's rule $C'$ has an equation
+$f\in A[X_1,X_2]$, absolutely irreducible, with coefficients of degree
+$O(1+\log R)$.  Some partial derivative of $f$ is nonzero and has no common
+component with $f$; a certificate of this (a nonzero element of the ideal
+they generate lying in $A[X_1]$, say) and a nonzero top coefficient of $f$
+have degree $O(1+\log R)$.  The number of monic irreducible $P\in A$ of
+degree $s$ is at least $q^s/(2s)$ for large $s$, which exceeds the number
+dividing these, so there is such a $P$, not dividing them, with
+$s=\lceil\frac34\log_qR\rceil+s_0$.  Then $f\bmod P$ has degree $\Delta$,
+at most $\Delta|P|$ zeros over $A/P$, and $O_\Delta(1)$ singular zeros.
+
+\emph{Smooth classes.}  Let three points $\xi^{(1)},\xi^{(2)},\xi^{(3)}$ of
+$C'(A)$ reduce to one smooth zero of $f\bmod P$, say with $\partial_2f$ a
+unit there.  By Hensel's lemma over the $P$-adic completion, $\xi_2=
+\varphi(\xi_1)$ on that residue class for a power series $\varphi$ with
+integral coefficients in $X_1-\xi^{(1)}_1$.  Subtracting from the third
+column of $\bigl(1,\xi^{(i)}_1,\xi^{(i)}_2\bigr)_{i}$ the constant and linear
+terms of $\varphi$ leaves $\psi(t_i)$ with $t_i=\xi^{(i)}_1-\xi^{(1)}_1\in PA_P$
+and $\psi\in T^2A_P[[T]]$, so the determinant is $t_2\psi(t_3)-t_3\psi(t_2)$,
+divisible by $P^3$.  It lies in $A$ and has degree at most $2\log_qR+O(1)$,
+while $\deg P^3\ge\frac94\log_qR$; so it vanishes for large $R$.  Hence the
+points of the class are collinear, and there are at most $\Delta$ of them,
+since $C'$ is not a line.
+
+\emph{Count.}  The $O_\Delta(1)$ singular classes contain
+$O((1+R/|P|)^2)=O(R^{1/2})$ points of norm $O(R)$, and the at most
+$\Delta|P|=O(R^{3/4})$ smooth classes contain at most $\Delta$ points each.
+\end{proof}
+
+This is the determinant method of Bombieri--Pila and Heath-Brown
+\cite{BP89,HB02} in an elementary function-field form; the exponent $3/4$
+is not optimized.
+
+\begin{proposition}[Few non-generic graph points]\label{prop:fewbad}
+%
+Assume Hypothesis~\ref{hyp:SP} and \ref{S1}--\ref{S2}.  For every finitely
+generated field of definition $F_0$ there is $B$ such that the number of
+graph points $(x,e(x))\in V$ with $\|x\|\le R$ that are not generic in $V$
+over $F_0$ is $O\bigl(R^{d-1/4}(2+\log R)^B\bigr)$.
+\end{proposition}
+
+\begin{proof}
+A point generic over $F\supseteq F_0$ is generic over $F_0$.  The inputs in
+$X_{\rm bad}$ give at most $|X_{\rm bad}|$ graph points.  By
+Lemmas~\ref{lem:reduce} and~\ref{lem:nonperiod} the other non-generic
+points have $x\in X\cap(c'+\pit A^n)$ for $O((2+\log R)^B)$ vectors $c'$ of
+norm $O(\log R)$, and Lemma~\ref{lem:lattice} bounds each contribution by
+$O(R^{d-1/4})$.
+\end{proof}
+
+\subsection{Graph points on input curves}
+\begin{proposition}\label{prop:curvegrowth}
+%
+Let $\mathsf L=\Ci(X)$ be the function field of an irreducible curve, and let
+$f_1,\dots,f_n\in\mathsf L$ be linearly independent over $k$ modulo
+constants.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The analytic functions $e(f_1),\dots,e(f_n)$, on the smooth open part
+  where the $f_i$ are regular, are algebraically independent over
+  $\mathsf L$.
+\item For every $P\in\mathsf L[Y_1,\dots,Y_n]\setminus\mathsf L$ there are a
+  pole of $f$, with local parameter $h^{-1}$, and radii $H_N\to\infty$ with
+  $\log\|P(f,e(f))\|_{|h|=H_N}\ge c\,H_N^{\epsilon}$ for some $c,\epsilon>0$.
+\item If the highest $Y$-form of $P$ satisfies~\eqref{eq:J} over
+  $\overline{\mathsf L}$, then at any pole at which the largest pole order
+  $e$ of the $f_i$ is attained, $\log\|P(f,e(f))\|_{|h|=H_N}\ge c\,H_N^e$
+  along a sequence $H_N\to\infty$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Pass to the smooth projective model, fix a pole with local parameter
+$s=h^{-1}$, so that the $f_i$ are Laurent series in $h$ on an exterior
+annulus.  Let $T$ be an element of the completed algebraic closure $\Omega$
+of $\Ci(T)$, with $|T|=q^\tau$ for an irrational $\tau$; $\Omega$ has residue
+field $\Fbar$, and evaluation at $h_N=\theta^{N/e}T$ computes the Gauss norm
+on $|h|=|h_N|$, because distinct Laurent exponents have distinct weighted
+values.  We use $\log^+|e(z)|\ll1+|z|$, which follows from
+$|D_j|=q^{jq^j}$.
+
+(c) Let $a\in\Ci^n$ be the vector of coefficients of $h^e$, and
+$u=e(aT^e)\in\Omega^n$.  Then $f_i(h_N)=\theta^Na_iT^e+O(|h_N|^{e-1})$, so
+$[e(f(h_N))^{1/Q}]\equiv[C_{\theta^N}(u)^{1/Q}]\pmod{\cO^n}$ in the
+ultralimit $\cM$ over $\Omega$; this is the moving-scale observation with
+$a_{ij,N}=\theta^N\delta_{ij}$.  For $a_i\ne0$ the number $\log_q|a_iT^e|$ is
+irrational, so $e(\theta^Na_iT^e)$ has a unique dominant term, of
+$\log_q$-norm at least $c_aq^N$; hence $\|w_0\|>1$.  The coefficients of $P$
+and every nonzero rational function of them are nonzero rational functions
+on $X$, of $\log$-norm $O(N+1)$ at $h_N$, so $c\mapsto[c(h_N)^{1/Q}]$ embeds
+the field they generate, with $t$, as a trivially valued subfield of $\cM$;
+with $K_{\mathrm{diag}}=\Fbar$, \eqref{eq:star} holds after extension to a
+coefficient field.  This embedding carries~\eqref{eq:J} over, by extension
+to algebraic closures.  If $\log\|P(f,e(f))\|_{|h|=|h_N|}<\epsilon q^N$ for
+every $\epsilon>0$ and all large $N$, the rooted polynomial would satisfy
+$|P^*(w'_0)|\le1$ at $w'_0=[e(f(h_N))^{1/Q}]$, contrary to
+Lemma~\ref{lem:angular}.  As $|h_N|^e\asymp q^N$, this is~(c).
+
+(a) and (b), by induction on $n$.  Choose a pole, its largest order $e$ and
+the leading vector $a$.  The $A$-kernel of $a$ is saturated; a matrix in
+$\GL_n(A)$ transforms $f$ into a tuple whose first $l>0$ entries have
+$k$-independent leading coefficients at order $e$ and whose other entries
+have smaller order.  The outputs transform by an invertible polynomial map,
+so we may assume this form.  Write $P$ as a polynomial in $Y_1,\dots,Y_l$
+whose coefficients are polynomials in $Y_{l+1},\dots,Y_n$ over $\mathsf L$.
+By induction applied to $f_{l+1},\dots,f_n$, nonzero elements of
+$\mathsf L(Y_{l+1},\dots,Y_n)$ evaluated at $e(f_{l+1}),\dots,e(f_n)$ are
+nonzero analytic functions, of $\log$-norm $o(q^N)$ at $h_N$ in absolute
+value: at most $O(|h_N|^{e-1})$ from above by the growth bound, and at least
+$-O(N+1)$ from below by a single Laurent term.  So their rooted values
+generate a trivially valued field, and~\eqref{eq:star} holds with
+$K_{\mathrm{diag}}=\Fbar$.  For $0\ne\alpha\in A^l$,
+$\sum_i\Phi_{\alpha_i}(w_{0,i})=[e(\theta^Nz)^{1/Q}]$ with
+$z=\sum_i\alpha_ia_iT^e\ne0$ of irrational $\log$-norm, which escapes $\cO$;
+so~\eqref{eq:escape} holds.  If $P$ involves $Y_1,\dots,Y_l$, the rooted
+polynomial $P^*$ is nonconstant with coefficients in $K$ and has a zero in
+$w_0+\cO^l$ if $P(f,e(f))=0$, contrary to Proposition~\ref{prop:principal};
+moreover $|P^*(w_0)|>1$ gives $\log\|P(f,e(f))\|_{|h_N|}\gg q^N\asymp
+|h_N|^e$ along a subsequence.  If $P$ does not involve them, apply the
+induction hypothesis.  This proves (a) and (b).
+\end{proof}
+
+\begin{lemma}\label{lem:zeros}
+%
+Let $X$ be an irreducible curve whose coordinate functions are $k$-linearly
+independent modulo constants, let $V\subseteq X\times\Ga^n$ be a hypersurface
+over $X$ with generic equation $P(x,Y)=0$, and let $X_{\rm bad}$ be the
+finite set of inputs where $V_x\ne\{P(x,\cdot)=0\}$ or the coefficients are
+not regular.  Suppose that $P(x,Y+c)$ satisfies~\textup{(b)} of
+Proposition~\textup{\ref{prop:curvegrowth}} for every constant $c\in\Ci^n$.
+Then $V$ has infinitely many graph points.  If moreover $P$ satisfies
+\textup{(c)} at a pole of order $e$, then along a sequence $R_N\to\infty$ there
+are $\gg R_N$ distinct graph points with $\|x\|\le R_N$.
+\end{lemma}
+
+\begin{proof}
+Let $g(h)=P(x(h),e(x(h)))$ on the exterior annulus at the pole, which we
+take free of poles of the coefficients.  Its $\log$-Gauss norm is a convex
+piecewise linear function of $\log|h|$ whose slope increases by the number
+of zeros, with multiplicity, on each circle \cite[Section~5]{BGR84}. %
+By the growth bound, $\log\|g\|_{|h|=H}\le C_1H^e+O(\log H)$.  Under~(c) there
+are $H_N$ with $\log\|g\|_{|h|=H_N}\ge c_1H_N^e$; choosing $\beta\in(0,1)$ with
+$C_1\beta^e<c_1/2$ and comparing radii $\beta H_N$ and $H_N$ shows that the
+slope at $H_N$ is $\gg H_N^e$, so there are $\gg H_N^e$ zeros with multiplicity
+with $|h|\le H_N$, whose inputs have norm $O(H_N^e)$.  Under~(b) alone the
+slopes are unbounded and there are infinitely many zeros.
+
+The multiplicities are bounded.  On a smooth chart with a local parameter,
+the Taylor coefficients of $P(x',y+e(x'-x))$ at $x'=x$ are polynomials in
+$y$ and regular functions of $x$, because the coefficient of $t^M$ in
+$e(\sum_m\delta_mt^m)$ is the finite sum $\sum_{q^j\mid M}\delta_{M/q^j}^{q^j}/D_j$.
+They do not all vanish at any $(x,y)$: otherwise $P(x',e(x')+c)$ with
+$c=y-e(x)$ would vanish near $x$, hence identically, contrary to the
+hypothesis.  The closed sets where the first $j$ coefficients vanish
+decrease, and by noetherianity they are empty for some $j$, on each of
+finitely many charts.  So the order of every zero of $g$ is bounded, and the
+zeros give $\gg H_N^e$, respectively infinitely many, distinct points of the
+smooth model, hence, outside finitely many points, distinct inputs; away
+from $X_{\rm bad}$ each gives a graph point of $V$.
+\end{proof}
+
+\subsection{Input curves}
+\begin{theorem}\label{thm:B}
+%
+%
+%
+Let $n\ge2$, let $X\subseteq\Ga^n$ be an irreducible curve over $\Ci$ with
+$a\cdot x$ nonconstant on $X$ for every nonzero $a\in A^n$, and let
+$V\subseteq X\times\Ga^n$ be irreducible of dimension $n$ and dominant over
+$X$, with generic equation $P(x,Y)=0$, $P\in\Ci(X)[Y]$, whose highest
+$Y$-form satisfies~\eqref{eq:J} over $\overline{\Ci(X)}$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $V$ has infinitely many graph points; along a sequence $R\to\infty$
+  there are at least $cR$ distinct graph points with $\|x\|\le R$, where
+  $\|\cdot\|$ is the maximum norm.
+\item Assume Hypothesis~\ref{hyp:SP}.  For every finitely generated field
+  $F_0$ over which $X$ and $V$ are defined, the number of graph points with
+  $\|x\|\le R$ that are not generic in $V$ over $F_0$ is
+  $O\bigl(R^{3/4}(1+\log R)^B\bigr)$ for some $B$.
+\item Under Hypothesis~\ref{hyp:SP}, $V$ has a graph point generic over
+  $F_0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The translates $P(x,Y+c)$ have the same highest form, so
+Proposition~\ref{prop:curvegrowth}(c) applies to each of them, and
+Lemma~\ref{lem:zeros} gives~(1) along $R_N\asymp H_N^e$.  For (2) we check
+\ref{S1}--\ref{S2} with $d=1$ and $s=1$.  A line with direction $v\in k^n$
+inside $X$ would make $a\cdot x$ constant on $X$ for a nonzero $a\perp v$,
+which exists as $n\ge2$.  Let $X_{\rm bad}$ be the set of inputs where $X$ is
+singular, a coefficient of $P$ has a pole, the $Y$-degree or the
+condition~\eqref{eq:J} for the highest form $G_x$ fails, or
+$V_x\ne\{P(x,\cdot)=0\}$; it is constructible and misses the generic point,
+hence finite.  For an $\Fq$-rational $L$ of dimension at least $1$, $L$
+contains nonzero $\Fq$-points, where $G_x\ne0$ by~\eqref{eq:J-rational}; so
+$\dim(Z_x\cap L)\le\dim L-1$.  Proposition~\ref{prop:fewbad} gives~(2), and
+(3) follows from (1) and (2) along the sequence of~(1).
+\end{proof}
+
+For $n=1$ condition~\eqref{eq:J} is vacuous, and the conclusion of~(3)
+fails for $V=\Ga\times\{0\}$, whose graph points $\pit A$ are all defined
+over $k(\pit)$.
+
+\subsection{Higher-dimensional input}
+\begin{lemma}\label{lem:koszul}
+%
+Let $f_1,\dots,f_n$ lie in the unit ball of $\Ci\langle Z_1,\dots,Z_n
+\rangle$, with reductions homogeneous of degrees $a_1,\dots,a_n$ whose only
+common zero over $\Fbar$ is $0$.  Then $\Ci\langle Z\rangle/(f_1,\dots,f_n)$
+has dimension $\prod_ia_i$ over $\Ci$.
+\end{lemma}
+
+\begin{proof}
+The reductions $\bar f_i$ form a homogeneous regular sequence in
+$\Fbar[Z]$, and the quotient has Hilbert series
+$\prod_i(1-T^{a_i})/(1-T)^n$, hence dimension $\prod a_i$; choose a graded
+complement $\mathcal B$ with a monomial basis.  Regard the $\bar f_i$ as
+polynomials over $\Fbar\subseteq\Ci$.  Their Koszul complex is exact in
+positive degrees, and in each homogeneous degree, with the standard shifted
+grading, it has a contraction onto $H_0$ defined over $\Fbar$, of norm at
+most $1$ in the monomial Gauss bases; the direct sum extends to the
+completed complex over $\Ci\langle Z\rangle$.  Write $d_1,d_2$ for its first
+differentials, $h_0,h_1$ for the contraction, $i,p$ for the inclusion of and
+projection to $\mathcal B$, so that $d_1h_0+ip=1$, $h_0d_1+d_2h_1=1$ and
+$h_0i=0$.  The Koszul maps $d'_1,d'_2$ of the $f_i$ differ from $d_1,d_2$ by
+operators of norm at most some $\eta<1$.  Then $d'_1h_0+ip$ is invertible, so
+$i(\mathcal B)$ generates the quotient.  If $i(b)=d'_1v$, put
+$v'=v-d'_2h_1v$; then $d'_1v'=d'_1v$ and $v'=h_0(d_1-d'_1)v+(d_2-d'_2)h_1v$, so
+$\|v'\|\le\eta\|v\|$; iterating, $i(b)=0$.
+\end{proof}
+
+\begin{theorem}\label{thm:C}
+%
+%
+%
+Let $1\le d<n$ and $m=n-d$, and let $V\subseteq\Ga^n\times\Ga^n$ be cut out by
+\[
+  H_1(x)=\dots=H_m(x)=0,\qquad P_i(x,Y)=G_i(Y)+P_i^{<}(x,Y)=0\quad(1\le i\le d),
+\]
+where $X=\{H=0\}$ is irreducible of dimension $d$, satisfies~\ref{S1} and
+$V$ is irreducible of dimension $n$ and dominant over $X$; $G_i$ is
+homogeneous of degree $e_i>0$ and $P_i^{<}$ has smaller $Y$-degree; the
+$G_i$ satisfy~\eqref{eq:J}; with $Z=\{G_1=\dots=G_d=0\}$,
+$\dim(Z\cap L)\le\max(0,\dim L-d)$ for every $\Fq$-rational linear subspace
+$L$; and for infinitely many $N$ the coefficientwise normalized reductions
+of the top homogeneous parts $\bar H^{\mathrm{top}}_j(z)$ and of
+$\bar G_i(z_1^{q^N},\dots,z_n^{q^N})$ have no common nonzero zero over
+$\Fbar$.  Assume Hypothesis~\ref{hyp:SP}.  Then for every finitely generated
+field $F_0$ of definition, $V$ has a graph point generic over $F_0$.  More
+precisely, along a sequence of radii $R\to\infty$ there are $\gg R^d$
+distinct graph points with $\|x\|\le R$, and the number of those not generic
+over $F_0$ is $O(R^{d-1/4}(1+\log R)^B)$.
+\end{theorem}
+
+\begin{proof}
+\emph{The shell.}  Fix a rational $s$ with $\frac1{q-1}<s<\frac q{q-1}$, and
+$r_N\in\Ci$ with $|r_N|=R_N=q^{N+s}$; put $Q=q^N$.  On the closed unit
+polydisc the terms of $e(r_Nz)$ have $\log_q$-norms $q^j(N+s-j)$, uniquely
+maximal at $j=N$ with value $sQ$; with $b_N=r_N^Q/D_N$ the reduction of
+$b_N^{-1}e(r_Nz_i)$ is $z_i^Q$.  Divide $H_j(r_Nz)$ by $r_N^{\deg H_j}$ and a
+largest top coefficient, and $P_i(r_Nz,e(r_Nz))$ by $b_N^{e_i}$ and a largest
+coefficient of $G_i$: the terms of lower $Y$-degree are negligible, since
+their input coefficients grow polynomially in $R_N$ while $|b_N|=q^{sQ}$.
+The reductions are $\bar H^{\mathrm{top}}_j(z)$ and $\bar G_i(z^Q)$, so for
+the $N$ of the hypothesis Lemma~\ref{lem:koszul} gives an intersection of
+length $\prod_j\deg H_j\prod_ie_i\,Q^d$ in the polydisc $\|x\|\le R_N$.  The
+same holds for every fixed translate $y\mapsto y+b$ of the graph, for all
+large $N$ of the sequence.
+
+\emph{Bounded local length.}  Hence the system $H_j(x+T)$, $P_i(x+T,
+y+e(T))$ has finite local length at every $(x,y)\in V$, taking $b=y-e(x)$.
+Length at most $M$ is equivalent to the quotient truncated by $(T)^{M+1}$
+having dimension at most $M$, an open condition in $(x,y)$, since the
+truncated equations have coefficients regular in $(x,y)$; by
+quasi-compactness the length is bounded on $V$.  So the shell intersections
+consist of $\gg Q^d\asymp R_N^d$ distinct graph points.
+
+\emph{Genericity.}  Hypotheses~\ref{S1}--\ref{S2} hold with $X_{\rm bad}=
+\varnothing$, because the highest forms $G_i$ do not depend on $x$.
+Proposition~\ref{prop:fewbad} bounds the non-generic points, and comparison
+with $\gg R_N^d$ proves the theorem.
+\end{proof}
+
+\subsection{Genericity over the algebraic numbers}
+\begin{lemma}\label{lem:shortrow}
+%
+For $n$ and $D$ there is $B'$ such that if $\mathfrak M\subseteq A^n$ is a
+saturated submodule of rank $r<n$ and a nonzero polynomial of degree at
+most $D$ vanishes on $H_{\mathfrak M}=\{y:C_a(y)=0\ \forall a\in\mathfrak M\}$,
+then $\mathfrak M$ contains a nonzero row of degree at most $B'$.
+\end{lemma}
+
+\begin{proof}
+After a unimodular change of coordinates $\mathfrak M=A^r\times0$, so
+$H_{\mathfrak M}$ is connected of dimension $n-r$, and a character of the
+torsion closure $(\ki/A)^n$ of~\ref{C1}, indexed by $c\in A^n$, is trivial on
+the torsion closure of $H_{\mathfrak M}$ exactly when $c\in\mathfrak M$.
+Suppose modules $\mathfrak M_\nu$ violate the lemma with shortest rows of
+degree tending to infinity.  The Haar measures on the torsion closures of
+the $H_{\mathfrak M_\nu}$ then have Fourier coefficients tending to those of
+Haar measure on $(\ki/A)^n$, so they converge weakly to it.  As in the proof
+of Lemma~\ref{lem:torsorbit}, finitely many points of the Zariski dense
+support with nonzero evaluation determinant for polynomials of degree at
+most $D$, and their neighbourhoods, meet every late $H_{\mathfrak M_\nu}$;
+so no nonzero polynomial of degree at most $D$ vanishes on it, a
+contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:D}
+%
+Let $V\subseteq\Ga^n\times\Ga^n$ be an irreducible free variety of critical
+dimension defined over $\kbar$ whose projection to the inputs has closure a
+curve.  Assume Hypothesis~\ref{hyp:SP}.  Then $V$ has a graph point generic
+in $V$ over $\kbar$.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be the input curve; $V\subseteq X\times\Ga^n$ is a hypersurface over
+$X$ with generic equation $P(x,Y)=0$, $P\notin\Ci(X)$, and the coordinates
+of $X$ are $k$-independent modulo constants by freeness.  By
+Proposition~\ref{prop:curvegrowth}(a), $P(x,Y+c)\ne0$ after substituting
+$e(f)$ for every constant $c$, and by~(b) each such translate has the growth
+of~(b); Lemma~\ref{lem:zeros} gives infinitely many graph points.  It
+suffices to show that the non-generic ones have inputs in a finite set.
+
+By Hypothesis~\ref{hyp:SP} for $\pit$, the number $\pit$ is transcendental
+over $k$ and $\delta(\pit)=0$, so for every graph point
+\begin{equation}\label{eq:hullD}
+  \trdeg_{\kbar(\pit)}\kbar(\pit)(x,e(x))\ge\dim_k\bigl((k\pit+\textstyle
+  \sum kx_i)/k\pit\bigr).
+\end{equation}
+If the right side is $n$ the point is generic.  Otherwise let $r\ge1$ be the
+rank of the module of relations $a\cdot x\in k\pit$.  One nonconstant linear
+observation has finite fibres on $X$, so $x$ is algebraic over $\kbar(\pit)$.
+
+Suppose some relation has value $a\cdot x=c\pit$ with $c\ne0$.  Then
+$\pit\in\kbar(x)$ and $x$ is generic on $X$ over $\kbar$.  A second
+independent relation would give, after eliminating $\pit$, a nonzero
+$k$-linear relation vanishing at the generic point $x$, hence on $X$,
+contrary to freeness; so $r=1$, and we may take $a$ primitive.  Then
+$C_a(e(x))=e(c\pit)=\zeta$ is torsion, and $e(x)$ lies on the coset
+$W=\{C_a(y)=\zeta\}$, irreducible of dimension $n-1$ and defined over $\kbar$.
+By~\eqref{eq:hullD}, $e(x)$ is generic in $W$ over $\kbar(x)$, so $W\subseteq
+V_x$; since $x$ is generic on $X$, $X\times W\subseteq V$, and equality holds
+by dimension.  Then $C_a(y)$ is constant on $V$, contrary to freeness.
+
+So every relation has value $0$.  Then $x$ lies in the finite set
+$X\cap\{a\cdot x=0\}$ and is algebraic over $\kbar$, and the relation module
+$\mathfrak M=\{a:a\cdot x=0\}$ is saturated of rank $r$.  The output lies in
+$H_{\mathfrak M}$ and, by~\eqref{eq:hullD}, is generic in it over
+$\kbar(\pit)$; so for $x$ outside the finitely many inputs where
+$P(x,\cdot)$ degenerates, the nonzero polynomial $P(x,\cdot)$ vanishes on
+$H_{\mathfrak M}$.  If $r=n$ then $x=0$.  Otherwise Lemma~\ref{lem:shortrow}
+gives a nonzero $a\in\mathfrak M$ of degree at most $B'$, and $a\cdot x=0$.
+There are finitely many such rows, each with finitely many zeros on $X$.
+\end{proof}
+
+The proof uses that the strong span here is the one-dimensional span of
+$\pit$; it gives genericity over $\kbar$ only.
+
+%
+\section{The dense form of existential closedness}
+\label{sec:dense}
+%
+%
+%
+
+\begin{definition}\label{def:datum}
+Let $K_0$ be a field with $k\subseteq K_0\subseteq\Ci$, finitely generated
+over $k$, and let $x,y\in\Ci^n$, $n\ge0$.
+\begin{enumerate}[label=(\roman*)]
+\item $(x,y)$ is \emph{generic} over $K_0$ if $\trdeg_{K_0}K_0(x,y)=n$.
+\item $(x,y)$ is \emph{free} over $K_0$ if for every nonzero $a\in A^n$
+  neither $a\cdot x$ nor $C_a(y)$ is algebraic over $K_0$.
+\item $(x,y)$ is \emph{rotund} over $K_0$ if $\rk_kM\le\trdeg_{K_0}
+  K_0(Mx,C_My)$ for every $n\times n$ matrix $M$ over $A$.
+\item $(z,w)\in\Ci^n\times\Ci^n$ lies on the \emph{locus} of $(x,y)$ over
+  $K_0$ if every polynomial over $K_0$ vanishing at $(x,y)$ vanishes at
+  $(z,w)$.
+\end{enumerate}
+We say that $(\Ci,e)$ satisfies \emph{existential closedness} if for every
+such $K_0$ and $n$ and every generic, free and rotund datum $(x,y)$ over
+$K_0$ there is $z\in\Ci^n$ with $(z,e(z))$ on the locus of $(x,y)$ over
+$K_0$; and the \emph{dense form} if moreover, for every polynomial $f$ over
+$K_0$ in $2n$ variables with $f(x,y)\ne0$, such a $z$ can be chosen with
+$f(z,e(z))\ne0$.
+\end{definition}
+
+\begin{theorem}\label{thm:dense}
+If $(\Ci,e)$ satisfies existential closedness, then it satisfies the dense
+form.
+\end{theorem}
+
+\begin{proof}
+Fix $K_0$, $n$, a generic free rotund datum $(x,y)$ and $f$ with
+$g=f(x,y)\ne0$.  Let $L_0=K_0(x,y)$ and let $L$ be the algebraic closure of
+$K_0$ in $\Ci$, a $k$-subspace.  The proof uses no property of $e$ other
+than the hypothesis.
+
+\emph{Case A: $g$ is algebraic over $K_0$.}  Existential closedness gives
+$z$ with $(z,e(z))$ on the locus.  Let $\mu$ be the minimal polynomial of
+$g$ over $K_0$; its constant term is nonzero since $g\ne0$.  The polynomial
+$\mu(f)$ vanishes at $(x,y)$, hence at $(z,e(z))$, so $\mu(f(z,e(z)))=0$,
+and $f(z,e(z))\ne0$.
+
+\emph{Case B: $g$ is transcendental over $K_0$.}  Let $W=\sum_ikx_i$.  There
+is $N$ with $1\le N\le n+1$ and $g^{-N}\notin L+W$: otherwise the images of
+$g^{-1},\dots,g^{-(n+1)}$ in the $k$-space $(L+W)/L$, of dimension at most
+$n$, would satisfy a nontrivial relation $\sum_Nc_Ng^{-N}=\ell\in L$, and
+multiplying by $g^{n+1}$ would make $g$ algebraic over $L$, hence over
+$K_0$.  Since $K_0$ is finitely generated over the countable field $k$,
+$L_0$ is countable, while $\Ci$ is uncountable; choose $w\in\Ci$
+transcendental over $L_0$.  Put $u=g^{-N}$, $x'=(x,u)$, $y'=(y,w)$.
+
+\emph{Genericity.}  $K_0(x',y')=L_0(w)$, so $\trdeg_{K_0}=n+1$.
+
+\emph{Freeness.}  Let $0\ne a'=(a,b)\in A^{n+1}$.  If $b=0$, freeness of
+$(x,y)$ applies.  If $b\ne0$, then $C_{a'}(y')=C_a(y)+C_b(w)$ is a
+nonconstant polynomial in $w$ over $L_0$, so it is transcendental over
+$L_0\supseteq K_0$; and if $a\cdot x+bu$ were algebraic over $K_0$, it would
+lie in $L$, giving $u\in L+W$, which is false.
+
+\emph{Rotundity.}  Let $M'=[M\mid c]$ be an $(n+1)\times(n+1)$ matrix over
+$A$ with last column $c$, of rank $r$ over $k$; write $\sigma_i=M_i\cdot x$
+and $\tau_i=C_{M_i}(y)$ for the rows $M_i$ of $M$, so that the $i$-th
+observations of $(x',y')$ are $s_i=\sigma_i+c_iu$ and $t_i=\tau_i+C_{c_i}(w)$,
+and let $E=K_0(s,t)$.  If $c=0$, the $n+1$ rows of $M$ in $k^n$ are
+dependent; deleting a row $i_0$ in the span of the others leaves an $n\times
+n$ matrix $N_0$ of rank $r$ whose observations are among the $s_i,t_i$, and
+rotundity of $(x,y)$ gives $r\le\trdeg_{K_0}E$.  If $c\ne0$, choose $i_0$ with
+$c_{i_0}\ne0$ and let $N$ be the $n\times n$ matrix with rows
+$c_{i_0}M_i-c_iM_{i_0}$, $i\ne i_0$.  Its observations are
+$c_{i_0}s_i-c_is_{i_0}$ and $C_{c_{i_0}}(t_i)-C_{c_i}(t_{i_0})$, because the
+terms in $u$ and in $w$ cancel ($C_{c_{i_0}c_i}=C_{c_ic_{i_0}}$); they lie in
+$E\cap L_0$.  Each row $(M_i,c_i)$, $i\ne i_0$, is a $k$-combination of
+$(c_{i_0}M_i-c_iM_{i_0},0)$ and $(M_{i_0},c_{i_0})$, so $r\le\rk_kN+1$.
+Rotundity of $(x,y)$ gives $\rk_kN\le\trdeg_{K_0}F''$ for the field $F''$
+generated by the observations of $N$.  The element $t_{i_0}=\tau_{i_0}+
+C_{c_{i_0}}(w)\in E$ is transcendental over $L_0\supseteq F''$, so
+$\trdeg_{K_0}E\ge\trdeg_{K_0}F''+1\ge r$.
+
+\emph{Conclusion.}  Existential closedness gives $z'\in\Ci^{n+1}$ with
+$(z',e(z'))$ on the locus of $(x',y')$ over $K_0$.  Let $z$ be its first $n$
+coordinates.  Polynomials in $(x,y)$ alone show that $(z,e(z))$ is on the
+locus of $(x,y)$, and $X_{n+1}f^N-1$ vanishes at $(x',y')$, so
+$z'_{n+1}f(z,e(z))^N=1$ and $f(z,e(z))\ne0$.
+\end{proof}
+
+%
+\section*{Declaration of generative AI assistance}
+
+%
+%
+%
+%
+%
+%
+The author used Claude (Anthropic) and ChatGPT/Codex (OpenAI) as research and
+software-assistance tools for exploratory mathematics, manuscript
+organization, prior-art searches, and language editing.  The AI-assisted
+workflow included separate automated referee passes on parts of the
+manuscript; these were automated checks, not human peer review.  The author
+reviewed and approved the final manuscript and accepts full responsibility
+for its contents.
+
+%
+%
+%
+%
+\begin{thebibliography}{EKL06}
+
+\bibitem[AKM23]{AKM23}
+V.~Aslanyan, J.~Kirby and V.~Mantova,
+\newblock A geometric approach to some systems of exponential equations,
+\newblock \emph{Int. Math. Res. Not. IMRN} (2023), no.~5, 4046--4081.
+%
+
+\bibitem[AR10]{AR10}
+L.~Allermann and J.~Rau,
+\newblock First steps in tropical intersection theory,
+\newblock \emph{Math. Z.} \textbf{264} (2010), 633--670.
+%
+
+\bibitem[BG84]{BG84}
+R.~Bieri and J.~R.~J. Groves,
+\newblock The geometry of the set of characters induced by valuations,
+\newblock \emph{J. Reine Angew. Math.} \textbf{347} (1984), 168--195.
+%
+
+\bibitem[BGR84]{BGR84}
+S.~Bosch, U.~G\"untzer and R.~Remmert,
+\newblock \emph{Non-Archimedean Analysis},
+\newblock Grundlehren der mathematischen Wissenschaften \textbf{261},
+Springer, Berlin, 1984.
+
+\bibitem[BK18]{BK18}
+M.~Bays and J.~Kirby,
+\newblock Pseudo-exponential maps, variants, and quasiminimality,
+\newblock \emph{Algebra Number Theory} \textbf{12} (2018), no.~3, 493--549.
+%
+
+\bibitem[BM17]{BM17}
+W.~D. Brownawell and D.~W. Masser,
+\newblock Zero estimates with moving targets,
+\newblock \emph{J. London Math. Soc. (2)} \textbf{95} (2017), 441--454.
+%
+
+\bibitem[BP89]{BP89}
+E.~Bombieri and J.~Pila,
+\newblock The number of integral points on arcs and ovals,
+\newblock \emph{Duke Math. J.} \textbf{59} (1989), 337--357.
+%
+
+\bibitem[Ber90]{Ber90}
+V.~G. Berkovich,
+\newblock \emph{Spectral Theory and Analytic Geometry over Non-Archimedean
+Fields},
+\newblock Mathematical Surveys and Monographs \textbf{33}, American
+Mathematical Society, Providence, RI, 1990.
+%
+
+\bibitem[Car35]{Car35}
+L.~Carlitz,
+\newblock On certain functions connected with polynomials in a Galois field,
+\newblock \emph{Duke Math. J.} \textbf{1} (1935), no.~2, 137--168.
+
+\bibitem[Che60]{Che60}
+C.~Chevalley,
+\newblock Une d\'emonstration d'un th\'eor\`eme sur les groupes
+alg\'ebriques,
+\newblock \emph{J. Math. Pures Appl. (9)} \textbf{39} (1960), 307--317.
+%
+
+\bibitem[Con02]{Con02}
+B.~Conrad,
+\newblock A modern proof of Chevalley's theorem on algebraic groups,
+\newblock \emph{J. Ramanujan Math. Soc.} \textbf{17} (2002), 1--18.
+%
+
+\bibitem[Dri74]{Dri74}
+V.~G. Drinfeld,
+\newblock Elliptic modules,
+\newblock \emph{Mat. Sb. (N.S.)} \textbf{94(136)} (1974), 594--627;
+English translation in \emph{Math. USSR-Sb.} \textbf{23} (1974), 561--592.
+%
+
+\bibitem[EGA]{EGA}
+A.~Grothendieck,
+\newblock \'El\'ements de g\'eom\'etrie alg\'ebrique II,
+\newblock \emph{Publ. Math. IH\'ES} \textbf{8} (1961).
+%
+
+\bibitem[EKL06]{EKL06}
+M.~Einsiedler, M.~Kapranov and D.~Lind,
+\newblock Non-archimedean amoebas and tropical varieties,
+\newblock \emph{J. Reine Angew. Math.} \textbf{601} (2006), 139--157.
+%
+
+\bibitem[FV92]{FV92}
+M.~D. Fried and H.~V\"olklein,
+\newblock The embedding problem over a Hilbertian PAC-field,
+\newblock \emph{Ann. of Math. (2)} \textbf{135} (1992), 469--481.
+%
+
+\bibitem[Gal23]{Gal23}
+F.~Gallinaro,
+\newblock Exponential sums equations and tropical geometry,
+\newblock \emph{Selecta Math. (N.S.)} \textbf{29} (2023), Paper No.~49;
+arXiv:2203.13767.
+%
+
+\bibitem[Gos96]{Gos96}
+D.~Goss,
+\newblock \emph{Basic Structures of Function Field Arithmetic},
+\newblock Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{35},
+Springer, Berlin, 1996.
+
+\bibitem[Gub13]{Gub13}
+W.~Gubler,
+\newblock A guide to tropicalizations,
+\newblock in \emph{Algebraic and Combinatorial Aspects of Tropical Geometry},
+Contemp. Math. \textbf{589}, Amer. Math. Soc., Providence, RI, 2013,
+125--189.
+%
+
+\bibitem[Hay74]{Hay74}
+D.~R. Hayes,
+\newblock Explicit class field theory for rational function fields,
+\newblock \emph{Trans. Amer. Math. Soc.} \textbf{189} (1974), 77--91.
+%
+
+\bibitem[Hay79]{Hay79}
+D.~R. Hayes,
+\newblock Explicit class field theory in global function fields,
+\newblock in \emph{Studies in Algebra and Number Theory}, Adv. in Math.
+Suppl. Stud. \textbf{6}, Academic Press, New York, 1979, 173--217.
+%
+
+\bibitem[HB02]{HB02}
+D.~R. Heath-Brown,
+\newblock The density of rational points on curves and surfaces,
+\newblock \emph{Ann. of Math. (2)} \textbf{155} (2002), 553--595.
+%
+
+\bibitem[Kir10]{Kir10}
+J.~Kirby,
+\newblock Exponential algebraicity in exponential fields,
+\newblock \emph{Bull. London Math. Soc.} \textbf{42} (2010), 879--890.
+%
+
+\bibitem[Kir13]{Kir13}
+J.~Kirby,
+\newblock Finitely presented exponential fields,
+\newblock \emph{Algebra Number Theory} \textbf{7} (2013), no.~4, 943--980.
+%
+
+\bibitem[Kow19]{Kow19}
+P.~Kowalski,
+\newblock Ax--Schanuel condition in arbitrary characteristic,
+\emph{J. Inst. Math. Jussieu}, 2019; arXiv:1402.1951.
+%
+
+\bibitem[Kow24]{Kow24}
+P.~Kowalski,
+\newblock Positive characteristic Ax--Schanuel,
+\newblock \emph{Model Theory} \textbf{3} (2024), no.~2.  arXiv:2311.00546.
+%
+
+\bibitem[Lan56]{Lan56}
+S.~Lang,
+\newblock Algebraic groups over finite fields,
+\newblock \emph{Amer. J. Math.} \textbf{78} (1956), 555--563.
+%
+
+\bibitem[MS15]{MS15}
+D.~Maclagan and B.~Sturmfels,
+\newblock \emph{Introduction to Tropical Geometry},
+\newblock Graduate Studies in Mathematics \textbf{161}, American
+Mathematical Society, Providence, RI, 2015.
+%
+
+\bibitem[MZ16]{MZ16}
+V.~Mantova,
+\newblock Polynomial-exponential equations and Zilber's conjecture, with an
+appendix by U.~Zannier,
+\newblock \emph{Bull. London Math. Soc.} \textbf{48} (2016), 309--320.
+%
+
+\bibitem[OP13]{OP13}
+B.~Osserman and S.~Payne,
+\newblock Lifting tropical intersections,
+\newblock \emph{Doc. Math.} \textbf{18} (2013), 121--175.
+%
+
+\bibitem[Pel17]{Pel17}
+F.~Pellarin,
+\newblock On a variant of Schanuel conjecture for the Carlitz exponential,
+\newblock \emph{J. Th\'eor. Nombres Bordeaux} \textbf{29} (2017), no.~3,
+845--873.
+\newblock \href{https://doi.org/10.5802/jtnb.1004}{doi:10.5802/jtnb.1004}.
+
+\bibitem[Pop96]{Pop96}
+F.~Pop,
+\newblock Embedding problems over large fields,
+\newblock \emph{Ann. of Math. (2)} \textbf{144} (1996), 1--34.
+%
+
+\bibitem[Rab12]{Rab12}
+J.~Rabinoff,
+\newblock Tropical analytic geometry, Newton polygons, and tropical
+intersections,
+\newblock \emph{Adv. Math.} \textbf{229} (2012), 3192--3255.
+%
+
+\bibitem[Rad42]{Rad42}
+R.~Rado,
+\newblock A theorem on independence relations,
+\newblock \emph{Quart. J. Math. Oxford} \textbf{13} (1942), 83--89.
+%
+
+\bibitem[Ros54]{Ros54}
+M.~Rosenlicht,
+\newblock Generalized Jacobian varieties,
+\newblock \emph{Ann. of Math. (2)} \textbf{59} (1954), 505--530.
+%
+
+\bibitem[Ros56]{Ros56}
+M.~Rosenlicht,
+\newblock Some basic theorems on algebraic groups,
+\newblock \emph{Amer. J. Math.} \textbf{78} (1956), 401--443.
+%
+
+\bibitem[Ser59]{Ser59}
+J.-P. Serre,
+\newblock \emph{Groupes alg\'ebriques et corps de classes},
+\newblock Hermann, Paris, 1959.
+%
+
+\bibitem[Ste68]{Ste68}
+R.~Steinberg,
+\newblock \emph{Endomorphisms of Linear Algebraic Groups},
+\newblock Mem. Amer. Math. Soc. \textbf{80}, 1968.
+%
+
+\bibitem[Tha04]{Tha04}
+D.~S. Thakur,
+\newblock \emph{Function Field Arithmetic},
+\newblock World Scientific, River Edge, NJ, 2004.
+
+\bibitem[Wei48]{Wei48}
+A.~Weil,
+\newblock \emph{Sur les courbes alg\'ebriques et les vari\'et\'es qui s'en
+d\'eduisent},
+\newblock Hermann, Paris, 1948.
+%
+
+\bibitem[Zil05]{Zil05}
+B.~Zilber,
+\newblock Pseudo-exponentiation on algebraically closed fields of
+characteristic zero,
+\newblock \emph{Ann. Pure Appl. Logic} \textbf{132} (2005), 67--95.
+%
+
+\end{thebibliography}
+
+\end{document}
